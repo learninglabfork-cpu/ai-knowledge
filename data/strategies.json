@@ -1,0 +1,457 @@
+[
+ {
+  "id": "test-0",
+  "title": "Cache stable prompt prefixes number 0",
+  "summary": "Summary <b>0</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 0\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Prompt structure",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "beginner",
+  "evidence": "official",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x0",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-01-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-1",
+  "title": "Write stable prompt prefixes number 1",
+  "summary": "Summary <b>1</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 1\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Context engineering",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "intermediate",
+  "evidence": "tested",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x1",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-02-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-2",
+  "title": "Test stable prompt prefixes number 2",
+  "summary": "Summary <b>2</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 2\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Agents & tools",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "advanced",
+  "evidence": "community",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x2",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-03-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-3",
+  "title": "Split stable prompt prefixes number 3",
+  "summary": "Summary <b>3</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 3\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Coding agents",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "beginner",
+  "evidence": "official",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x3",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-04-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-4",
+  "title": "Cache stable prompt prefixes number 4",
+  "summary": "Summary <b>4</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 4\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Evals",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "intermediate",
+  "evidence": "tested",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x4",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-05-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-5",
+  "title": "Write stable prompt prefixes number 5",
+  "summary": "Summary <b>5</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 5\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Cost & latency",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "advanced",
+  "evidence": "community",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x5",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-06-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-6",
+  "title": "Test stable prompt prefixes number 6",
+  "summary": "Summary <b>6</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 6\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Prompt structure",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "beginner",
+  "evidence": "official",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x6",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-07-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-7",
+  "title": "Split stable prompt prefixes number 7",
+  "summary": "Summary <b>7</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 7\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Context engineering",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "intermediate",
+  "evidence": "tested",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x7",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-08-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-8",
+  "title": "Cache stable prompt prefixes number 8",
+  "summary": "Summary <b>8</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 8\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Agents & tools",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "advanced",
+  "evidence": "community",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x8",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-09-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-9",
+  "title": "Write stable prompt prefixes number 9",
+  "summary": "Summary <b>9</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 9\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Coding agents",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "beginner",
+  "evidence": "official",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x9",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-01-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-10",
+  "title": "Test stable prompt prefixes number 10",
+  "summary": "Summary <b>10</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 10\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Evals",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "intermediate",
+  "evidence": "tested",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x10",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-02-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-11",
+  "title": "Split stable prompt prefixes number 11",
+  "summary": "Summary <b>11</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 11\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Cost & latency",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "advanced",
+  "evidence": "community",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x11",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-03-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-12",
+  "title": "Cache stable prompt prefixes number 12",
+  "summary": "Summary <b>12</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 12\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Prompt structure",
+  "tools": [
+   "ChatGPT"
+  ],
+  "level": "beginner",
+  "evidence": "official",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x12",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-04-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "test-13",
+  "title": "Write stable prompt prefixes number 13",
+  "summary": "Summary <b>13</b> about caching and context.",
+  "how_to": [
+   "Step one",
+   "Step two"
+  ],
+  "example": {
+   "text": "Example 13\n<tag>",
+   "kind": "prompt",
+   "origin": "original"
+  },
+  "when_to_use": "w",
+  "when_not_to_use": "n",
+  "category": "Context engineering",
+  "tools": [
+   "Claude Code",
+   "Claude"
+  ],
+  "level": "intermediate",
+  "evidence": "tested",
+  "sources": [
+   {
+    "title": "T",
+    "url": "https://www.anthropic.com/research/x13",
+    "publisher": "Anthropic",
+    "type": "engineering-blog",
+    "published": "2026-05-01",
+    "accessed": "2026-12-18"
+   }
+  ]
+ }
+]

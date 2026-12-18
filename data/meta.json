@@ -1,0 +1,47 @@
+{
+ "last_updated": "2026-12-18",
+ "category_order": [
+  "Prompt structure",
+  "Context engineering",
+  "Agents & tools",
+  "Coding agents",
+  "Evals",
+  "Cost & latency"
+ ],
+ "start_here": [
+  {
+   "id": "test-0",
+   "reason": "r"
+  },
+  {
+   "id": "test-1",
+   "reason": "r"
+  },
+  {
+   "id": "test-2",
+   "reason": "r"
+  },
+  {
+   "id": "test-3",
+   "reason": "r"
+  },
+  {
+   "id": "test-4",
+   "reason": "r"
+  },
+  {
+   "id": "test-5",
+   "reason": "r"
+  },
+  {
+   "id": "test-6",
+   "reason": "r"
+  }
+ ],
+ "method": [
+  "m"
+ ],
+ "known_gaps": [
+  "g"
+ ]
+}

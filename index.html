@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Playbook — sourced strategies for better results from AI tools</title>
+<meta name="description" content="14 sourced, actionable strategies for prompting, context engineering, agents, coding tools, evals, cost and safety. Updated 2026-12-18.">
+<meta name="color-scheme" content="light dark">
+<script>
+  // Apply saved theme before first paint to avoid a flash.
+  try { const t = localStorage.getItem('playbook-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #f6f4ee; --surface: #fffdf8; --ink: #1a1c1e; --muted: #50565c; --rule: #d6d1c4; --rule-strong: #a9a294;
+  --accent: #0a5c58; --accent-ink: #ffffff; --accent-soft: #e1eeec; --focus: #b34700;
+  --ev-official: #0a5c58; --ev-tested: #7a4300; --ev-community: #4a535b;
+  --code-bg: #efece4; --mark: #fbe7a6;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #4d555b;
+    --accent: #6cc9c0; --accent-ink: #0d1716; --accent-soft: #1d2f2e; --focus: #ffb26b;
+    --ev-official: #6cc9c0; --ev-tested: #e6ad62; --ev-community: #b3bbc2;
+    --code-bg: #232729; --mark: #5a4a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #4d555b;
+  --accent: #6cc9c0; --accent-ink: #0d1716; --accent-soft: #1d2f2e; --focus: #ffb26b;
+  --ev-official: #6cc9c0; --ev-tested: #e6ad62; --ev-community: #b3bbc2;
+  --code-bg: #232729; --mark: #5a4a12;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+button, input, select { font: inherit; color: inherit; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 0.5rem; top: -3rem; background: var(--accent); color: var(--accent-ink); padding: 0.5rem 0.75rem; z-index: 10; }
+.skip:focus { top: 0.5rem; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+header.site { border-bottom: 2px solid var(--ink); padding: 1rem 0 0.75rem; }
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
+.masthead h1 { font: 700 1.6rem/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+.masthead p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1 1 18rem; }
+.masthead nav { display: flex; gap: 1rem; align-items: center; font-size: 0.9rem; }
+.theme-btn { background: none; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.25rem 0.6rem; cursor: pointer; }
+.theme-btn:hover { border-color: var(--ink); }
+
+.search-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.9rem; }
+.search-row label { font-weight: 600; white-space: nowrap; }
+#q { flex: 1; min-width: 0; padding: 0.6rem 0.75rem; border: 2px solid var(--rule-strong); border-radius: 4px; background: var(--surface); font-size: 1.05rem; }
+#q:focus { border-color: var(--accent); }
+.kbd { font: 0.8rem var(--mono); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 0 0.3rem; color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0.35rem 0 0; }
+
+h2.sec { font: 700 1.25rem/1.2 var(--serif); margin: 0 0 0.75rem; display: flex; align-items: baseline; gap: 0.75rem; }
+h2.sec small { font: 400 0.85rem var(--sans); color: var(--muted); }
+
+/* Start here */
+#start { padding: 1.25rem 0 0.5rem; }
+.start-list { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 1.5rem; }
+.start-list li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 0.1rem 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.start-list li::before { content: counter(s); font: 700 1.3rem/1.2 var(--serif); color: var(--accent); grid-row: span 2; }
+.start-list a { font-weight: 650; }
+.start-list p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem 0 3rem; }
+@media (min-width: 900px) { .layout { grid-template-columns: 250px 1fr; } .filters-panel { position: sticky; top: 0.5rem; max-height: calc(100vh - 1rem); overflow: auto; } }
+
+/* Filters */
+.filters-panel { border-top: 2px solid var(--ink); padding-top: 0.5rem; }
+.filters-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.filters-head h2 { font: 700 1rem var(--sans); margin: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+.link-btn { background: none; border: 0; padding: 0.25rem; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: 0.9rem; }
+.link-btn[disabled] { color: var(--muted); text-decoration: none; cursor: default; }
+details.filters > summary { cursor: pointer; font-weight: 650; padding: 0.4rem 0; }
+@media (min-width: 900px) { details.filters > summary { display: none; } }
+fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0.5rem 0 0; padding: 0.5rem 0 0; min-width: 0; }
+legend { font-weight: 650; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 0; }
+.opt { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; font-size: 0.93rem; cursor: pointer; min-height: 28px; }
+.opt input { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); margin: 0; flex: none; }
+.opt .n { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.opt.zero { color: var(--muted); }
+.more-btn { margin-top: 0.15rem; }
+
+/* Results */
+.results-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; border-top: 2px solid var(--ink); padding-top: 0.5rem; margin-bottom: 0.5rem; }
+#count { font-weight: 650; margin: 0; }
+.active-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.chip { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--rule-strong); background: var(--surface); border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.85rem; cursor: pointer; }
+.chip:hover { border-color: var(--ink); }
+.chip span[aria-hidden] { font-weight: 700; }
+
+.cards { list-style: none; margin: 0; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--rule-strong); border-radius: 3px; padding: 0.85rem 1rem; margin-bottom: 0.6rem; }
+.card[data-ev="official"] { border-left-color: var(--ev-official); }
+.card[data-ev="tested"] { border-left-color: var(--ev-tested); }
+.card:target, .card.flash { box-shadow: 0 0 0 3px var(--focus); }
+.card-top { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+.cat { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 650; }
+.card h3 { font: 650 1.12rem/1.3 var(--sans); margin: 0.15rem 0 0.3rem; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.summary { margin: 0 0 0.5rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.85rem; color: var(--muted); align-items: center; }
+.ev { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; border: 1.5px solid currentColor; border-radius: 3px; padding: 0 0.35rem; }
+.ev-official { color: var(--ev-official); } .ev-tested { color: var(--ev-tested); } .ev-community { color: var(--ev-community); }
+.tools { display: inline; }
+.src-line a { color: var(--muted); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.btn { background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.35rem 0.7rem; cursor: pointer; font-size: 0.9rem; min-height: 36px; }
+.btn:hover { border-color: var(--ink); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.btn-primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+.detail { border-top: 1px dashed var(--rule-strong); margin-top: 0.75rem; padding-top: 0.75rem; }
+.detail h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0.9rem 0 0.35rem; }
+.detail h4:first-child { margin-top: 0; }
+.detail ol { margin: 0; padding-left: 1.4rem; }
+.detail ol li { margin-bottom: 0.3rem; }
+.when { display: grid; grid-template-columns: 1fr; gap: 0.5rem 1.25rem; margin: 0; }
+@media (min-width: 640px) { .when { grid-template-columns: 1fr 1fr; } }
+.when dt { font-weight: 650; font-size: 0.9rem; }
+.when dd { margin: 0; }
+.disagree { border-left: 3px solid var(--ev-tested); padding: 0.4rem 0.75rem; background: var(--code-bg); margin: 0.75rem 0 0; font-size: 0.93rem; }
+.example-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin: 0.9rem 0 0.35rem; }
+.example-head h4 { margin: 0; }
+.origin { font-size: 0.78rem; color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; }
+pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 3px; padding: 0.75rem; margin: 0; overflow-x: auto; font: 0.86rem/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.sources { margin: 0; padding-left: 1.1rem; }
+.sources li { margin-bottom: 0.35rem; }
+.sources .sm { color: var(--muted); font-size: 0.85rem; }
+mark { background: var(--mark); color: inherit; padding: 0 1px; }
+
+.empty { border: 2px dashed var(--rule-strong); padding: 1.25rem; border-radius: 4px; }
+.empty h3 { margin: 0 0 0.5rem; font: 700 1.1rem var(--serif); }
+.empty ul { margin: 0.25rem 0 0; }
+
+#about { border-top: 2px solid var(--ink); padding: 1.25rem 0 3rem; }
+#about .cols { display: grid; grid-template-columns: 1fr; gap: 0 2rem; }
+@media (min-width: 900px) { #about .cols { grid-template-columns: 1fr 1fr; } }
+#about h3 { font: 700 1rem var(--sans); margin: 1rem 0 0.3rem; }
+#about p, #about li { max-width: 70ch; }
+.stats { font-variant-numeric: tabular-nums; }
+.legend dt { font-weight: 650; display: inline; } .legend dd { display: inline; margin: 0; } .legend div { margin-bottom: 0.3rem; }
+footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-top: 1px solid var(--rule); }
+
+.toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 0.5rem 1rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.15s; font-size: 0.92rem; }
+.toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media print { .filters-panel, .search-row, .card-actions, .theme-btn { display: none; } .detail[hidden] { display: block !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to strategies</a>
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <h1>AI Playbook</h1>
+      <p>14 sourced techniques for getting better results from AI tools. Updated 2026-12-18.</p>
+      <nav aria-label="Page sections">
+        <a href="#start">Start here</a>
+        <a href="#results">All strategies</a>
+        <a href="#about">About</a>
+        <button type="button" class="theme-btn" id="theme" aria-label="Colour theme: system">Theme: system</button>
+      </nav>
+    </div>
+    <div class="search-row" role="search">
+      <label for="q">Search</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. caching, evals, Claude Code, few-shot" aria-describedby="q-hint">
+    </div>
+    <p class="hint" id="q-hint">Searches titles, summaries, steps and tools. Press <span class="kbd">/</span> to jump here, <span class="kbd">Esc</span> to clear.</p>
+  </div>
+</header>
+
+<main>
+  <section id="start" class="wrap" aria-labelledby="start-h">
+    <h2 class="sec" id="start-h">Start here <small>the seven with the biggest payoff for most people</small></h2>
+    <ol class="start-list" id="start-list"></ol>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="filters-panel" aria-labelledby="filters-h">
+      <div class="filters-head">
+        <h2 id="filters-h">Filters</h2>
+        <button type="button" class="link-btn" id="clear" disabled>Clear all</button>
+      </div>
+      <details class="filters" id="filters-details" open>
+        <summary id="filters-summary">Show filters</summary>
+        <div id="facets"></div>
+      </details>
+    </aside>
+
+    <section id="results" aria-labelledby="results-h" tabindex="-1">
+      <h2 class="visually-hidden" id="results-h">Strategies</h2>
+      <div class="results-head">
+        <p id="count" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="active-chips" id="chips" aria-label="Active filters"></ul>
+      <ul class="cards" id="cards"></ul>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+  </div>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 class="sec" id="about-h">About this page</h2>
+      <div class="cols">
+        <div>
+          <h3>Method</h3>
+          <div id="method"></div>
+          <h3>Evidence labels</h3>
+          <dl class="legend">
+            <div><dt class="ev ev-official">Official</dt> <dd>— recommended in documentation or engineering writing from the vendor that makes the tool.</dd></div>
+            <div><dt class="ev ev-tested">Tested</dt> <dd>— a source publishes measured results (an eval, benchmark or A/B comparison) for the technique.</dd></div>
+            <div><dt class="ev ev-community">Community</dt> <dd>— practitioner advice from a named person or maintained repo, without published measurements.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Last updated</h3>
+          <p><time datetime="2026-12-18">2026-12-18</time>. Sources were opened and read between the dates shown on each source as "accessed".</p>
+          <h3>Coverage</h3>
+          <p class="stats" id="stats"></p>
+          <h3>Known gaps</h3>
+          <ul id="gaps"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Built as a static page: data lives in <code>data/strategies.json</code>. Quotes are short and attributed; everything else is paraphrased. Check the linked source before relying on a detail.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"strategies":[{"id":"test-0","title":"Cache stable prompt prefixes number 0","summary":"Summary \u003cb>0\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 0\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Prompt structure","tools":["ChatGPT"],"level":"beginner","evidence":"official","sources":[{"title":"T","url":"https://www.anthropic.com/research/x0","publisher":"Anthropic","type":"engineering-blog","published":"2026-01-01","accessed":"2026-12-18"}]},{"id":"test-1","title":"Write stable prompt prefixes number 1","summary":"Summary \u003cb>1\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 1\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Context engineering","tools":["Claude Code","Claude"],"level":"intermediate","evidence":"tested","sources":[{"title":"T","url":"https://www.anthropic.com/research/x1","publisher":"Anthropic","type":"engineering-blog","published":"2026-02-01","accessed":"2026-12-18"}]},{"id":"test-2","title":"Test stable prompt prefixes number 2","summary":"Summary \u003cb>2\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 2\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Agents & tools","tools":["ChatGPT"],"level":"advanced","evidence":"community","sources":[{"title":"T","url":"https://www.anthropic.com/research/x2","publisher":"Anthropic","type":"engineering-blog","published":"2026-03-01","accessed":"2026-12-18"}]},{"id":"test-3","title":"Split stable prompt prefixes number 3","summary":"Summary \u003cb>3\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 3\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Coding agents","tools":["Claude Code","Claude"],"level":"beginner","evidence":"official","sources":[{"title":"T","url":"https://www.anthropic.com/research/x3","publisher":"Anthropic","type":"engineering-blog","published":"2026-04-01","accessed":"2026-12-18"}]},{"id":"test-4","title":"Cache stable prompt prefixes number 4","summary":"Summary \u003cb>4\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 4\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Evals","tools":["ChatGPT"],"level":"intermediate","evidence":"tested","sources":[{"title":"T","url":"https://www.anthropic.com/research/x4","publisher":"Anthropic","type":"engineering-blog","published":"2026-05-01","accessed":"2026-12-18"}]},{"id":"test-5","title":"Write stable prompt prefixes number 5","summary":"Summary \u003cb>5\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 5\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Cost & latency","tools":["Claude Code","Claude"],"level":"advanced","evidence":"community","sources":[{"title":"T","url":"https://www.anthropic.com/research/x5","publisher":"Anthropic","type":"engineering-blog","published":"2026-06-01","accessed":"2026-12-18"}]},{"id":"test-6","title":"Test stable prompt prefixes number 6","summary":"Summary \u003cb>6\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 6\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Prompt structure","tools":["ChatGPT"],"level":"beginner","evidence":"official","sources":[{"title":"T","url":"https://www.anthropic.com/research/x6","publisher":"Anthropic","type":"engineering-blog","published":"2026-07-01","accessed":"2026-12-18"}]},{"id":"test-7","title":"Split stable prompt prefixes number 7","summary":"Summary \u003cb>7\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 7\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Context engineering","tools":["Claude Code","Claude"],"level":"intermediate","evidence":"tested","sources":[{"title":"T","url":"https://www.anthropic.com/research/x7","publisher":"Anthropic","type":"engineering-blog","published":"2026-08-01","accessed":"2026-12-18"}]},{"id":"test-8","title":"Cache stable prompt prefixes number 8","summary":"Summary \u003cb>8\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 8\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Agents & tools","tools":["ChatGPT"],"level":"advanced","evidence":"community","sources":[{"title":"T","url":"https://www.anthropic.com/research/x8","publisher":"Anthropic","type":"engineering-blog","published":"2026-09-01","accessed":"2026-12-18"}]},{"id":"test-9","title":"Write stable prompt prefixes number 9","summary":"Summary \u003cb>9\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 9\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Coding agents","tools":["Claude Code","Claude"],"level":"beginner","evidence":"official","sources":[{"title":"T","url":"https://www.anthropic.com/research/x9","publisher":"Anthropic","type":"engineering-blog","published":"2026-01-01","accessed":"2026-12-18"}]},{"id":"test-10","title":"Test stable prompt prefixes number 10","summary":"Summary \u003cb>10\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 10\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Evals","tools":["ChatGPT"],"level":"intermediate","evidence":"tested","sources":[{"title":"T","url":"https://www.anthropic.com/research/x10","publisher":"Anthropic","type":"engineering-blog","published":"2026-02-01","accessed":"2026-12-18"}]},{"id":"test-11","title":"Split stable prompt prefixes number 11","summary":"Summary \u003cb>11\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 11\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Cost & latency","tools":["Claude Code","Claude"],"level":"advanced","evidence":"community","sources":[{"title":"T","url":"https://www.anthropic.com/research/x11","publisher":"Anthropic","type":"engineering-blog","published":"2026-03-01","accessed":"2026-12-18"}]},{"id":"test-12","title":"Cache stable prompt prefixes number 12","summary":"Summary \u003cb>12\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 12\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Prompt structure","tools":["ChatGPT"],"level":"beginner","evidence":"official","sources":[{"title":"T","url":"https://www.anthropic.com/research/x12","publisher":"Anthropic","type":"engineering-blog","published":"2026-04-01","accessed":"2026-12-18"}]},{"id":"test-13","title":"Write stable prompt prefixes number 13","summary":"Summary \u003cb>13\u003c/b> about caching and context.","how_to":["Step one","Step two"],"example":{"text":"Example 13\n\u003ctag>","kind":"prompt","origin":"original"},"when_to_use":"w","when_not_to_use":"n","category":"Context engineering","tools":["Claude Code","Claude"],"level":"intermediate","evidence":"tested","sources":[{"title":"T","url":"https://www.anthropic.com/research/x13","publisher":"Anthropic","type":"engineering-blog","published":"2026-05-01","accessed":"2026-12-18"}]}],"meta":{"last_updated":"2026-12-18","category_order":["Prompt structure","Context engineering","Agents & tools","Coding agents","Evals","Cost & latency"],"start_here":[{"id":"test-0","reason":"r"},{"id":"test-1","reason":"r"},{"id":"test-2","reason":"r"},{"id":"test-3","reason":"r"},{"id":"test-4","reason":"r"},{"id":"test-5","reason":"r"},{"id":"test-6","reason":"r"}],"method":["m"],"known_gaps":["g"]}};
+(function () {
+  'use strict';
+  const S = DATA.strategies;
+  const META = DATA.meta;
+  const byId = new Map(S.map((s) => [s.id, s]));
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const LEVEL_ORDER = ['beginner', 'intermediate', 'advanced'];
+  const EV_ORDER = ['official', 'tested', 'community'];
+  const SRC_LABEL = { 'official-docs': 'Official docs', 'engineering-blog': 'Engineering blog', 'github': 'GitHub', 'x-post': 'X post', 'article': 'Article', 'paper': 'Paper' };
+  const EV_LABEL = { official: 'Official', tested: 'Tested', community: 'Community' };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const catOrder = META.category_order || [...new Set(S.map((s) => s.category))];
+  const fmtDate = (d) => {
+    if (!d) return 'date unknown';
+    const [y, m, day] = d.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  };
+  const latest = (s) => s.sources.map((x) => x.published).filter(Boolean).sort().pop() || null;
+
+  // Precompute search text and facet values.
+  for (const s of S) {
+    s._hay = [s.title, s.summary, ...s.how_to, ...s.tools].join(' \n ').toLowerCase();
+    s._title = s.title.toLowerCase();
+    s._srcTypes = [...new Set(s.sources.map((x) => x.type))];
+  }
+  S.sort((a, b) => catOrder.indexOf(a.category) - catOrder.indexOf(b.category) || LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.title.localeCompare(b.title));
+
+  const toolCounts = {};
+  S.forEach((s) => s.tools.forEach((t) => (toolCounts[t] = (toolCounts[t] || 0) + 1)));
+  const FACETS = [
+    { key: 'cat', label: 'Category', values: catOrder, get: (s) => [s.category], fmt: (v) => v },
+    { key: 'tool', label: 'Tool', values: Object.keys(toolCounts).sort((a, b) => toolCounts[b] - toolCounts[a] || a.localeCompare(b)), get: (s) => s.tools, fmt: (v) => v, collapse: 8 },
+    { key: 'level', label: 'Level', values: LEVEL_ORDER, get: (s) => [s.level], fmt: cap },
+    { key: 'ev', label: 'Evidence', values: EV_ORDER, get: (s) => [s.evidence], fmt: (v) => EV_LABEL[v] },
+    { key: 'src', label: 'Source type', values: Object.keys(SRC_LABEL).filter((k) => S.some((s) => s._srcTypes.includes(k))), get: (s) => s._srcTypes, fmt: (v) => SRC_LABEL[v] },
+  ];
+
+  const state = { q: '', f: Object.fromEntries(FACETS.map((f) => [f.key, new Set()])), open: new Set(), toolsExpanded: false };
+
+  // ---------- URL state ----------
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    state.q = p.get('q') || '';
+    for (const f of FACETS) {
+      const raw = p.get(f.key);
+      state.f[f.key] = new Set(raw ? raw.split(',').map(decodeURIComponent).filter((v) => f.values.includes(v)) : []);
+    }
+  }
+  function writeUrl() {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    for (const f of FACETS) if (state.f[f.key].size) p.set(f.key, [...state.f[f.key]].join(','));
+    const qs = p.toString();
+    const url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+    if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
+  }
+
+  // ---------- Filtering ----------
+  const tokens = () => state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  function matches(s, except) {
+    const tk = tokens();
+    if (tk.length && !tk.every((t) => s._hay.includes(t))) return false;
+    for (const f of FACETS) {
+      if (f.key === except) continue;
+      const sel = state.f[f.key];
+      if (sel.size && !f.get(s).some((v) => sel.has(v))) return false;
+    }
+    return true;
+  }
+  function score(s) {
+    const tk = tokens();
+    return tk.reduce((n, t) => n + (s._title.includes(t) ? 3 : 0), 0);
+  }
+
+  // ---------- Rendering ----------
+  function highlight(text) {
+    const tk = tokens().filter((t) => t.length > 1);
+    let h = esc(text);
+    if (!tk.length) return h;
+    const re = new RegExp('(' + tk.map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    return h.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(re, '<mark>$1</mark>'));
+  }
+
+  function renderStart() {
+    $('#start-list').innerHTML = META.start_here.map((e) => {
+      const s = byId.get(e.id);
+      return `<li><a href="#s-${esc(s.id)}" data-open="${esc(s.id)}">${esc(s.title)}</a><p>${esc(e.reason)}</p></li>`;
+    }).join('');
+  }
+
+  function renderFacets() {
+    const html = FACETS.map((f) => {
+      let values = f.values;
+      const counts = Object.fromEntries(values.map((v) => [v, S.filter((s) => matches(s, f.key) && f.get(s).includes(v)).length]));
+      let hiddenCount = 0;
+      if (f.collapse && !state.toolsExpanded) {
+        const keep = values.slice(0, f.collapse);
+        const extra = values.slice(f.collapse).filter((v) => state.f[f.key].has(v));
+        hiddenCount = values.length - keep.length - extra.length;
+        values = keep.concat(extra);
+      }
+      const opts = values.map((v) => {
+        const id = `f-${f.key}-${v.replace(/[^a-z0-9]+/gi, '-')}`;
+        const on = state.f[f.key].has(v);
+        return `<label class="opt${counts[v] === 0 && !on ? ' zero' : ''}" for="${id}"><input type="checkbox" id="${id}" data-facet="${f.key}" value="${esc(v)}"${on ? ' checked' : ''}> <span>${esc(f.fmt(v))}</span><span class="n" aria-label="${counts[v]} matching">${counts[v]}</span></label>`;
+      }).join('');
+      const more = f.collapse && f.values.length > f.collapse
+        ? `<button type="button" class="link-btn more-btn" data-more aria-expanded="${state.toolsExpanded}">${state.toolsExpanded ? 'Show fewer tools' : `Show ${hiddenCount} more tools`}</button>` : '';
+      return `<fieldset><legend>${f.label}</legend>${opts}${more}</fieldset>`;
+    }).join('');
+    const box = $('#facets');
+    const active = document.activeElement;
+    const focusId = active && box.contains(active) ? (active.id || (active.hasAttribute('data-more') ? 'more' : null)) : null;
+    box.innerHTML = html;
+    if (focusId) (focusId === 'more' ? box.querySelector('[data-more]') : document.getElementById(focusId))?.focus();
+  }
+
+  function activeCount() { return FACETS.reduce((n, f) => n + state.f[f.key].size, 0) + (state.q ? 1 : 0); }
+
+  function renderChips() {
+    const chips = [];
+    if (state.q) chips.push(`<li><button type="button" class="chip" data-chip="q">Search: “${esc(state.q)}” <span aria-hidden="true">×</span><span class="visually-hidden">remove</span></button></li>`);
+    for (const f of FACETS) for (const v of state.f[f.key]) chips.push(`<li><button type="button" class="chip" data-chip="${f.key}" data-val="${esc(v)}">${f.label}: ${esc(f.fmt(v))} <span aria-hidden="true">×</span><span class="visually-hidden">remove</span></button></li>`);
+    $('#chips').innerHTML = chips.join('');
+    $('#chips').hidden = !chips.length;
+    const n = activeCount();
+    $('#clear').disabled = n === 0;
+    $('#filters-summary').textContent = n ? `Show filters (${n} active)` : 'Show filters';
+  }
+
+  function card(s) {
+    const open = state.open.has(s.id);
+    const lat = latest(s);
+    const pubs = [...new Set(s.sources.map((x) => x.publisher))];
+    return `<li class="card" id="s-${esc(s.id)}" data-ev="${s.evidence}">
+  <div class="card-top"><span class="cat">${esc(s.category)}</span></div>
+  <h3><a href="#s-${esc(s.id)}" data-open="${esc(s.id)}">${highlight(s.title)}</a></h3>
+  <p class="summary">${highlight(s.summary)}</p>
+  <div class="meta">
+    <span class="ev ev-${s.evidence}" title="Evidence level">${EV_LABEL[s.evidence]}</span>
+    <span>${cap(s.level)}</span>
+    <span class="tools"><span class="visually-hidden">Tools: </span>${highlight(s.tools.join(' · '))}</span>
+    <span class="src-line">${s.sources.length} source${s.sources.length > 1 ? 's' : ''}: ${esc(pubs.join(', '))}${lat ? ` · latest ${fmtDate(lat)}` : ''}</span>
+  </div>
+  <div class="card-actions">
+    <button type="button" class="btn btn-primary" data-toggle="${esc(s.id)}" aria-expanded="${open}" aria-controls="d-${esc(s.id)}">${open ? 'Hide details' : 'Steps, example & sources'}</button>
+    <button type="button" class="btn" data-link="${esc(s.id)}">Copy link</button>
+  </div>
+  <div class="detail" id="d-${esc(s.id)}"${open ? '' : ' hidden'}>${open ? detail(s) : ''}</div>
+</li>`;
+  }
+
+  function detail(s) {
+    const ex = s.example;
+    return `<h4>How to</h4><ol>${s.how_to.map((h) => `<li>${highlight(h)}</li>`).join('')}</ol>
+  <dl class="when"><div><dt>Use it when</dt><dd>${esc(s.when_to_use)}</dd></div><div><dt>Skip it when</dt><dd>${esc(s.when_not_to_use)}</dd></div></dl>
+  ${s.disagreement ? `<p class="disagree"><strong>Sources disagree:</strong> ${esc(s.disagreement)}</p>` : ''}
+  <div class="example-head"><h4>Example <span class="origin">(${ex.kind}, ${ex.origin === 'adapted' ? 'adapted from a source' : 'original to this page'})</span></h4>
+  <button type="button" class="btn" data-copy="${esc(s.id)}">Copy ${ex.kind}</button></div>
+  <pre><code>${esc(ex.text)}</code></pre>
+  <h4>Sources</h4><ul class="sources">${s.sources.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><br><span class="sm">${esc(x.publisher)} · ${SRC_LABEL[x.type]} · published ${fmtDate(x.published)} · accessed ${fmtDate(x.accessed)}${x.repo ? ` · ${x.repo.stars != null ? x.repo.stars.toLocaleString('en') + ' stars, ' : ''}last commit ${fmtDate(x.repo.last_commit)}` : ''}</span></li>`).join('')}</ul>`;
+  }
+
+  function suggestions() {
+    const tk = tokens();
+    if (!tk.length) return [];
+    return S.filter((s) => tk.some((t) => s._hay.includes(t))).slice(0, 3);
+  }
+
+  function renderResults() {
+    let list = S.filter((s) => matches(s));
+    if (state.q) list = list.map((s, i) => [s, score(s), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+    $('#cards').innerHTML = list.map(card).join('');
+    $('#count').textContent = list.length === S.length ? `Showing all ${S.length} strategies` : `Showing ${list.length} of ${S.length} strategies`;
+    const empty = $('#empty');
+    if (list.length) { empty.hidden = true; empty.innerHTML = ''; return; }
+    const sug = suggestions();
+    const tips = [];
+    if (state.q && tokens().length > 1) tips.push('Use fewer words — every word must appear in the strategy.');
+    if (activeCount() > 1) tips.push('Remove a filter using the buttons above, or clear everything.');
+    tips.push('Try a broader term such as "context", "agent", "cost" or "evals".');
+    empty.innerHTML = `<h3>No strategies match</h3><ul>${tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${sug.length ? `<p>Close matches for some of your words:</p><ul>${sug.map((s) => `<li><a href="#s-${esc(s.id)}" data-open="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul>` : ''}
+      <p><button type="button" class="btn btn-primary" data-clear-all>Clear search and filters</button></p>`;
+    empty.hidden = false;
+  }
+
+  function render() { renderFacets(); renderChips(); renderResults(); writeUrl(); }
+
+  // ---------- Actions ----------
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove(); return ok;
+    }
+  }
+  function toggle(id, force) {
+    const open = force ?? !state.open.has(id);
+    open ? state.open.add(id) : state.open.delete(id);
+    const el = document.getElementById('s-' + id);
+    if (!el) return;
+    const d = el.querySelector('.detail');
+    const b = el.querySelector('[data-toggle]');
+    d.innerHTML = open ? detail(byId.get(id)) : '';
+    d.hidden = !open;
+    b.setAttribute('aria-expanded', open);
+    b.textContent = open ? 'Hide details' : 'Steps, example & sources';
+  }
+  function openStrategy(id, focus = true) {
+    if (!byId.has(id)) return;
+    if (!matches(byId.get(id))) { clearAll(false); }
+    toggle(id, true);
+    const el = document.getElementById('s-' + id);
+    if (location.hash !== '#s-' + id) history.replaceState(null, '', location.pathname + location.search + '#s-' + id);
+    el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+    el.scrollIntoView({ block: 'start' });
+    if (focus) el.querySelector('h3 a').focus({ preventScroll: true });
+  }
+  function clearAll(doRender = true) {
+    state.q = ''; $('#q').value = '';
+    FACETS.forEach((f) => state.f[f.key].clear());
+    if (doRender) render(); else { renderFacets(); renderChips(); renderResults(); writeUrl(); }
+  }
+
+  // ---------- Events ----------
+  let qTimer;
+  $('#q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value.trim(); renderChips(); renderResults(); renderFacets(); writeUrl(); }, 80); });
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.target.value = ''; state.q = ''; render(); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  });
+  $('#facets').addEventListener('change', (e) => {
+    const el = e.target; if (!el.dataset.facet) return;
+    const set = state.f[el.dataset.facet];
+    el.checked ? set.add(el.value) : set.delete(el.value);
+    render();
+  });
+  $('#clear').addEventListener('click', () => { clearAll(); $('#q').focus(); });
+  document.addEventListener('click', async (e) => {
+    const t = e.target.closest('button, a'); if (!t) return;
+    if (t.dataset.more !== undefined) { state.toolsExpanded = !state.toolsExpanded; renderFacets(); $('#facets [data-more]')?.focus(); return; }
+    if (t.dataset.open) { e.preventDefault(); openStrategy(t.dataset.open); return; }
+    if (t.dataset.toggle) { toggle(t.dataset.toggle); return; }
+    if (t.dataset.clearAll !== undefined) { clearAll(); $('#q').focus(); return; }
+    if (t.dataset.chip) {
+      if (t.dataset.chip === 'q') { state.q = ''; $('#q').value = ''; } else state.f[t.dataset.chip].delete(t.dataset.val);
+      render();
+      ($('#chips button') || $('#q')).focus();
+      return;
+    }
+    if (t.dataset.copy) {
+      const ok = await copyText(byId.get(t.dataset.copy).example.text);
+      toast(ok ? 'Example copied to clipboard' : 'Copy failed — select the text and copy manually');
+      return;
+    }
+    if (t.dataset.link) {
+      const url = location.href.split('#')[0].split('?')[0] + '#s-' + t.dataset.link;
+      const ok = await copyText(url);
+      toast(ok ? 'Link copied' : 'Copy failed: ' + url);
+    }
+  });
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#s-(.+)$/); if (m) openStrategy(decodeURIComponent(m[1])); });
+
+  // Theme toggle: system -> light -> dark -> system
+  const themeBtn = $('#theme');
+  const THEMES = ['system', 'light', 'dark'];
+  function applyTheme(t) {
+    if (t === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+    themeBtn.textContent = 'Theme: ' + t;
+    themeBtn.setAttribute('aria-label', 'Colour theme: ' + t + '. Activate to change.');
+    try { t === 'system' ? localStorage.removeItem('playbook-theme') : localStorage.setItem('playbook-theme', t); } catch (e) {}
+  }
+  themeBtn.addEventListener('click', () => applyTheme(THEMES[(THEMES.indexOf(document.documentElement.dataset.theme || 'system') + 1) % 3]));
+  applyTheme(document.documentElement.dataset.theme || 'system');
+
+  // Mobile: collapse filters by default on narrow screens.
+  const mq = window.matchMedia('(min-width: 900px)');
+  const syncDetails = () => { $('#filters-details').open = mq.matches; };
+  syncDetails(); mq.addEventListener('change', syncDetails);
+
+  // ---------- About ----------
+  $('#method').innerHTML = META.method.map((p) => `<p>${esc(p)}</p>`).join('');
+  $('#gaps').innerHTML = META.known_gaps.map((g) => `<li>${esc(g)}</li>`).join('');
+  const countBy = (fn) => S.reduce((m, s) => { fn(s).forEach((k) => (m[k] = (m[k] || 0) + 1)); return m; }, {});
+  const ev = countBy((s) => [s.evidence]);
+  const st = countBy((s) => s._srcTypes);
+  const nSources = new Set(S.flatMap((s) => s.sources.map((x) => x.url))).size;
+  $('#stats').textContent = `${S.length} strategies from ${nSources} distinct sources. Evidence: ${EV_ORDER.map((k) => `${ev[k] || 0} ${EV_LABEL[k].toLowerCase()}`).join(', ')}. Strategies citing each source type: ${Object.keys(SRC_LABEL).filter((k) => st[k]).map((k) => `${SRC_LABEL[k]} ${st[k]}`).join(', ')}.`;
+
+  // ---------- Init ----------
+  readUrl();
+  $('#q').value = state.q;
+  renderStart();
+  render();
+  const m = location.hash.match(/^#s-(.+)$/);
+  if (m) openStrategy(decodeURIComponent(m[1]), true);
+})();
+</script>
+</body>
+</html>
