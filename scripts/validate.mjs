@@ -2,6 +2,7 @@
 // Validates data/strategies.json and data/meta.json.
 //   node scripts/validate.mjs            schema + duplicate checks + URL checks
 //   node scripts/validate.mjs --offline  skip URL checks
+// Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 (Node >= 22.21) so fetch uses it.
 // Exit code 1 if any schema error or dead link (404/410/5xx/DNS failure).
 // 401/403/429 and bot-wall responses are reported as "check manually", not as dead.
 import { readFileSync } from 'node:fs';
@@ -104,6 +105,7 @@ if (Array.isArray(meta.category_order)) {
 
 // URL checks
 const manual = [];
+const viaRaw = [];
 const dead = [];
 async function check(url) {
   const ctl = new AbortController();
@@ -129,14 +131,22 @@ if (!offline) {
   async function worker() {
     while (next < all.length) {
       const url = all[next++];
-      const status = await check(url);
+      let status = await check(url);
+      // github.com file pages can be blocked for automated clients; the same file on
+      // raw.githubusercontent.com proves it exists at that path.
+      const gh = url.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+      if (gh && (status === 403 || status === 429)) {
+        const raw = await check(`https://raw.githubusercontent.com/${gh[1]}/${gh[2]}/${gh[3]}`);
+        if (typeof raw === 'number' && raw < 400) { viaRaw.push(url); continue; }
+        if (raw === 404) status = 404;
+      }
       if (status === 401 || status === 403 || status === 429 || status === 999) manual.push(`${status} ${url}  [${usedBy(url)}]`);
       else if (typeof status === 'number' && status < 400) continue;
       else dead.push(`${status} ${url}  [${usedBy(url)}]`);
     }
   }
   await Promise.all(Array.from({ length: 8 }, worker));
-  console.log(`Checked ${all.length} unique URLs.`);
+  console.log(`Checked ${all.length} unique URLs (${viaRaw.length} github.com file links confirmed via raw.githubusercontent.com).`);
 }
 
 const sec = (title, list) => list.length && console.log(`\n${title} (${list.length})\n  ${list.join('\n  ')}`);

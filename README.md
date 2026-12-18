@@ -68,7 +68,7 @@ node scripts/validate.mjs
 node scripts/validate.mjs --offline
 ```
 
-The first form also requests every source URL. 404/410/5xx and DNS failures count as dead links and fail the run; 401/403/429 are listed under "check manually" because many sites block automated requests. The offline form checks only the schema.
+The first form also requests every source URL (behind an HTTPS proxy, prefix it with `NODE_USE_ENV_PROXY=1` on Node 22.21 or later so `fetch` uses the proxy). github.com file links that answer 403 are confirmed through the same path on raw.githubusercontent.com. 404/410/5xx and DNS failures count as dead links and fail the run; 401/403/429 are listed under "check manually" because many sites block automated requests. The offline form checks only the schema.
 
 ## Deploy
 

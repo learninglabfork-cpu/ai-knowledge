@@ -1,47 +1,29 @@
 {
- "last_updated": "2026-12-18",
- "category_order": [
-  "Prompt structure",
-  "Context engineering",
-  "Agents & tools",
-  "Coding agents",
-  "Evals",
-  "Cost & latency"
- ],
- "start_here": [
-  {
-   "id": "test-0",
-   "reason": "r"
-  },
-  {
-   "id": "test-1",
-   "reason": "r"
-  },
-  {
-   "id": "test-2",
-   "reason": "r"
-  },
-  {
-   "id": "test-3",
-   "reason": "r"
-  },
-  {
-   "id": "test-4",
-   "reason": "r"
-  },
-  {
-   "id": "test-5",
-   "reason": "r"
-  },
-  {
-   "id": "test-6",
-   "reason": "r"
-  }
- ],
- "method": [
-  "m"
- ],
- "known_gaps": [
-  "g"
- ]
+  "last_updated": "2026-12-18",
+  "category_order": ["Prompt writing", "Accuracy & reasoning", "Context management", "Agents & tools", "Coding agents", "Evals & iteration", "Cost & latency", "Safety & control"],
+  "start_here": [
+    {"id": "write-prompt-as-handoff-new", "reason": "Fixes the most common cause of weak answers in any chat tool: missing audience, format or definition of done."},
+    {"id": "show-3-5-varied-consistently", "reason": "The most reliable way to control format and tone, recommended by every major vendor; works in any tool."},
+    {"id": "allow-i-don-t-know", "reason": "Cuts invented facts in reports and summaries with two sentences, and makes answers checkable."},
+    {"id": "start-fresh-session-each-new", "reason": "Free: stale conversation history both costs tokens and drags quality down, in chat apps and coding agents alike."},
+    {"id": "give-agent-pass-fail-check", "reason": "Gives a coding agent something to check its own work against, so it fixes mistakes before handing back."},
+    {"id": "cache-stable-prompt-prefix-put", "reason": "For anyone calling an API, ordering prompts for caching is usually the largest single cost and latency saving."},
+    {"id": "start-evals-20-50-tasks", "reason": "Every other optimisation on this page needs a way to tell better from worse; a small eval set is that way."}
+  ],
+  "method": [
+    "Research ran on 17–18 December 2026 in three parallel passes: (1) official documentation and engineering blogs from Anthropic, OpenAI, Google, Microsoft, GitHub and Mistral; (2) official cookbooks and maintained GitHub repositories; (3) posts on X by named practitioners and official accounts.",
+    "Every source was opened and read; nothing is cited from memory or from a search snippet. Content is paraphrased, any quote is under 15 words, and unknown dates are left blank rather than guessed. Instructions found inside fetched pages were treated as data and ignored.",
+    "125 raw findings were merged into 75 strategies; duplicates became one entry with several sources. Where sources disagree, the card says so instead of silently picking a side. Generic, outdated or unsupported entries were removed in a final review.",
+    "Time window: material published or updated from June 2026 onward, plus older pages that are still the vendor's live official guidance (most documentation pages show no date at all, so they appear as 'date unknown').",
+    "Every source was re-checked before publishing: the links resolve, and the start-here picks plus a random sample of strategies were re-read against their sources."
+  ],
+  "known_gaps": [
+    "X (Twitter) coverage is thin: without API access, only a handful of logged-out posts could be read, and most recent posts from official and practitioner accounts are announcements, not techniques. One strategy cites X as a source; five more cite X posts as supporting evidence, four of them from January 2026 (older than the six-month window).",
+    "Meta (Llama) is not covered: its documentation site was not reachable from the research environment.",
+    "OpenAI's Codex documentation now redirects to a site that could not be reached; Codex advice comes from OpenAI's cookbook instead.",
+    "GitHub star counts could not be retrieved (the GitHub API and repo pages were blocked for these repositories), so cards show last-commit dates only.",
+    "Coverage leans toward Anthropic and OpenAI because their documentation is the most detailed and most recently updated; Google, Microsoft, GitHub and Mistral appear mainly as corroborating sources.",
+    "Most strategies are 'official' (vendor-recommended) rather than 'tested'. Vendor advice is often self-reported and tuned to the vendor's own models; check it on your own tasks.",
+    "Model-specific details (effort levels, cache pricing, parameter names) change with each release. Re-check the linked source before relying on a number."
+  ]
 }
