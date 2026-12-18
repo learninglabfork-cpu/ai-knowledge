@@ -1,0 +1,148 @@
+#!/usr/bin/env node
+// Validates data/strategies.json and data/meta.json.
+//   node scripts/validate.mjs            schema + duplicate checks + URL checks
+//   node scripts/validate.mjs --offline  skip URL checks
+// Exit code 1 if any schema error or dead link (404/410/5xx/DNS failure).
+// 401/403/429 and bot-wall responses are reported as "check manually", not as dead.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const offline = process.argv.includes('--offline');
+const strategies = JSON.parse(readFileSync(join(root, 'data/strategies.json'), 'utf8'));
+const meta = JSON.parse(readFileSync(join(root, 'data/meta.json'), 'utf8'));
+
+const errors = [];
+const warnings = [];
+const err = (id, msg) => errors.push(`${id}: ${msg}`);
+const warn = (id, msg) => warnings.push(`${id}: ${msg}`);
+
+const LEVELS = ['beginner', 'intermediate', 'advanced'];
+const EVIDENCE = ['official', 'tested', 'community'];
+const SOURCE_TYPES = ['official-docs', 'engineering-blog', 'github', 'x-post', 'article', 'paper'];
+const ORIGINS = ['original', 'adapted'];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const NOT_VERBS = new Set(['the', 'a', 'an', 'how', 'why', 'what', 'when', 'your', 'this', 'that', 'on', 'for', 'with', 'to']);
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
+
+if (!Array.isArray(strategies)) {
+  console.error('data/strategies.json must be an array');
+  process.exit(1);
+}
+
+const ids = new Set();
+const titles = new Map();
+const categories = new Set();
+for (const [i, s] of strategies.entries()) {
+  const id = s.id ?? `#${i}`;
+  if (!isStr(s.id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id)) err(id, 'id must be kebab-case');
+  if (ids.has(s.id)) err(id, 'duplicate id');
+  ids.add(s.id);
+
+  if (!isStr(s.title)) err(id, 'missing title');
+  else {
+    const words = s.title.trim().split(/\s+/);
+    if (words.length > 10) err(id, `title has ${words.length} words (max 10)`);
+    if (NOT_VERBS.has(words[0].toLowerCase()) || !/^[A-Z]/.test(words[0])) err(id, `title should start with a capitalised verb: "${s.title}"`);
+    const key = s.title.toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    if (titles.has(key)) err(id, `duplicate title with ${titles.get(key)}`);
+    titles.set(key, id);
+  }
+  if (!isStr(s.summary)) err(id, 'missing summary');
+  else if ((s.summary.match(/[.!?](\s|$)/g) || []).length > 2) warn(id, 'summary has more than 2 sentences');
+
+  if (!Array.isArray(s.how_to) || s.how_to.length < 2 || s.how_to.length > 5 || !s.how_to.every(isStr)) err(id, 'how_to must be 2-5 non-empty strings');
+
+  const ex = s.example;
+  if (!ex || !isStr(ex.text)) err(id, 'example.text missing');
+  else if (!ORIGINS.includes(ex.origin)) err(id, `example.origin must be one of ${ORIGINS.join('/')}`);
+  if (ex && !['prompt', 'config', 'code'].includes(ex.kind)) err(id, 'example.kind must be prompt/config/code');
+
+  if (!isStr(s.when_to_use)) err(id, 'missing when_to_use');
+  if (!isStr(s.when_not_to_use)) err(id, 'missing when_not_to_use');
+  if (!isStr(s.category)) err(id, 'missing category');
+  else categories.add(s.category);
+  if (!Array.isArray(s.tools) || s.tools.length === 0 || !s.tools.every(isStr)) err(id, 'tools must be a non-empty array of strings');
+  if (!LEVELS.includes(s.level)) err(id, `level must be ${LEVELS.join('/')}`);
+  if (!EVIDENCE.includes(s.evidence)) err(id, `evidence must be ${EVIDENCE.join('/')}`);
+  if (s.disagreement !== undefined && s.disagreement !== null && !isStr(s.disagreement)) err(id, 'disagreement must be a string or null');
+
+  if (!Array.isArray(s.sources) || s.sources.length === 0) err(id, 'needs at least one source');
+  else {
+    const urls = new Set();
+    for (const src of s.sources) {
+      if (!isStr(src.title)) err(id, 'source missing title');
+      if (!isStr(src.url) || !/^https:\/\//.test(src.url)) err(id, `source url must be https: ${src.url}`);
+      if (urls.has(src.url)) err(id, `duplicate source url ${src.url}`);
+      urls.add(src.url);
+      if (!isStr(src.publisher)) err(id, `source missing publisher: ${src.url}`);
+      if (!SOURCE_TYPES.includes(src.type)) err(id, `source type must be one of ${SOURCE_TYPES.join('/')}: ${src.url}`);
+      if (!(src.published === null || DATE.test(src.published))) err(id, `published must be YYYY-MM-DD or null: ${src.url}`);
+      if (!DATE.test(src.accessed ?? '')) err(id, `accessed must be YYYY-MM-DD: ${src.url}`);
+      if (src.type === 'github' && src.repo && !(src.repo.last_commit === null || DATE.test(src.repo.last_commit))) err(id, 'repo.last_commit must be a date or null');
+    }
+    if (s.evidence === 'official' && !s.sources.some((x) => x.type === 'official-docs' || x.type === 'engineering-blog' || (x.type === 'github' && x.official))) {
+      warn(id, 'evidence "official" but no official-docs/engineering-blog source');
+    }
+  }
+}
+
+if (categories.size < 6 || categories.size > 9) err('data', `expected 6-9 categories, found ${categories.size}: ${[...categories].join(', ')}`);
+
+// meta.json
+if (!DATE.test(meta.last_updated ?? '')) err('meta', 'last_updated must be YYYY-MM-DD');
+if (!Array.isArray(meta.start_here) || meta.start_here.length !== 7) err('meta', 'start_here must list exactly 7 entries');
+else for (const e of meta.start_here) {
+  if (!ids.has(e.id)) err('meta', `start_here id not found: ${e.id}`);
+  if (!isStr(e.reason)) err('meta', `start_here ${e.id} needs a reason`);
+}
+if (!Array.isArray(meta.known_gaps) || meta.known_gaps.length === 0) err('meta', 'known_gaps must be a non-empty array');
+if (Array.isArray(meta.category_order)) {
+  for (const c of categories) if (!meta.category_order.includes(c)) err('meta', `category_order missing "${c}"`);
+}
+
+// URL checks
+const manual = [];
+const dead = [];
+async function check(url) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 20000);
+  const headers = { 'user-agent': 'Mozilla/5.0 (compatible; ai-playbook-link-check/1.0)', accept: 'text/html,*/*' };
+  try {
+    let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal, headers });
+    if (res.status === 405 || res.status === 404 || res.status >= 500) {
+      res = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers });
+    }
+    return res.status;
+  } catch (e) {
+    return `network error: ${e.cause?.code || e.name}`;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+if (!offline) {
+  const all = [...new Set(strategies.flatMap((s) => (s.sources || []).map((x) => x.url)))];
+  const usedBy = (u) => strategies.filter((s) => s.sources?.some((x) => x.url === u)).map((s) => s.id).join(', ');
+  let next = 0;
+  async function worker() {
+    while (next < all.length) {
+      const url = all[next++];
+      const status = await check(url);
+      if (status === 401 || status === 403 || status === 429 || status === 999) manual.push(`${status} ${url}  [${usedBy(url)}]`);
+      else if (typeof status === 'number' && status < 400) continue;
+      else dead.push(`${status} ${url}  [${usedBy(url)}]`);
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+  console.log(`Checked ${all.length} unique URLs.`);
+}
+
+const sec = (title, list) => list.length && console.log(`\n${title} (${list.length})\n  ${list.join('\n  ')}`);
+sec('Schema errors', errors);
+sec('Warnings', warnings);
+sec('Dead or unreachable links', dead);
+sec('Check manually (blocked automated access: 401/403/429)', manual);
+console.log(`\n${strategies.length} strategies, ${categories.size} categories. ${errors.length} errors, ${dead.length} dead links, ${manual.length} to check manually, ${warnings.length} warnings.`);
+process.exit(errors.length || dead.length ? 1 : 0);
