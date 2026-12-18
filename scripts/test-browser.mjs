@@ -33,6 +33,27 @@ const cardCount = () => page.locator('#cards > li').count();
 ok((await cardCount()) === data.length, `renders all ${data.length} cards`);
 ok((await page.locator('#start-list li').count()) === 7, 'Start here lists 7 strategies');
 
+// Top topics (only when data/trends.json exists)
+let trends = null;
+try { trends = JSON.parse(readFileSync(join(root, 'data/trends.json'), 'utf8')); } catch {}
+if (trends && trends.topics.length) {
+  const nTopics = await page.locator('#trend-list > li').count();
+  ok(await page.locator('#trends').isVisible() && nTopics === Math.min(6, trends.topics.length), `Top topics shows ${nTopics} topics above Start here`);
+  const box = async (sel) => (await page.locator(sel).boundingBox()).y;
+  ok((await box('#trends')) < (await box('#start')), 'Top topics comes before Start here');
+  ok(/not reviewed/.test(await page.locator('#trends-note').textContent()), 'Top topics is labelled as not reviewed');
+  const rel = page.locator('#trend-list button[data-q]').first();
+  if (await rel.count()) {
+    const q = await rel.getAttribute('data-q');
+    await rel.click();
+    await page.waitForTimeout(300);
+    const n = await cardCount();
+    ok((await page.inputValue('#q')) === q && n > 0 && n < data.length, `"related strategies" searches the playbook for "${q}" (${n})`);
+    await page.fill('#q', '');
+    await page.waitForTimeout(200);
+  }
+}
+
 // Search
 const probe = data.find((s) => s.tools.includes('Claude Code')) || data[0];
 const word = probe.title.split(/\s+/).find((w) => w.length > 5).replace(/[^a-z]/gi, '');

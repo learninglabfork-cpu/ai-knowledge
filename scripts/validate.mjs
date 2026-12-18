@@ -5,7 +5,7 @@
 // Behind an HTTPS proxy, run with NODE_USE_ENV_PROXY=1 (Node >= 22.21) so fetch uses it.
 // Exit code 1 if any schema error or dead link (404/410/5xx/DNS failure).
 // 401/403/429 and bot-wall responses are reported as "check manually", not as dead.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -82,6 +82,7 @@ for (const [i, s] of strategies.entries()) {
       if (!(src.published === null || DATE.test(src.published))) err(id, `published must be YYYY-MM-DD or null: ${src.url}`);
       if (!DATE.test(src.accessed ?? '')) err(id, `accessed must be YYYY-MM-DD: ${src.url}`);
       if (src.type === 'github' && src.repo && !(src.repo.last_commit === null || DATE.test(src.repo.last_commit))) err(id, 'repo.last_commit must be a date or null');
+      if (src.repo && !(src.repo.stars === null || Number.isInteger(src.repo.stars))) err(id, 'repo.stars must be an integer or null');
     }
     if (s.evidence === 'official' && !s.sources.some((x) => x.type === 'official-docs' || x.type === 'engineering-blog' || (x.type === 'github' && x.official))) {
       warn(id, 'evidence "official" but no official-docs/engineering-blog source');
@@ -90,6 +91,22 @@ for (const [i, s] of strategies.entries()) {
 }
 
 if (categories.size < 6 || categories.size > 9) err('data', `expected 6-9 categories, found ${categories.size}: ${[...categories].join(', ')}`);
+
+// trends.json (optional, written by scripts/fetch-trends.mjs; not part of the reviewed data)
+const trendsPath = join(root, 'data/trends.json');
+if (existsSync(trendsPath)) {
+  const t = JSON.parse(readFileSync(trendsPath, 'utf8'));
+  if (Number.isNaN(Date.parse(t.generated_at))) err('trends', 'generated_at must be an ISO timestamp');
+  if (!Array.isArray(t.sources) || !Array.isArray(t.topics)) err('trends', 'sources and topics must be arrays');
+  else for (const tp of t.topics) {
+    if (!isStr(tp.id) || !isStr(tp.label) || !isStr(tp.q)) err('trends', `topic needs id, label and q: ${tp.id}`);
+    if (!Array.isArray(tp.items) || !tp.items.length) err('trends', `topic ${tp.id} has no items`);
+    else for (const it of tp.items) {
+      if (!isStr(it.title) || !/^https:\/\//.test(it.url ?? '')) err('trends', `item in ${tp.id} needs a title and an https url`);
+      if (!['hacker-news', 'github'].includes(it.source)) err('trends', `unknown item source in ${tp.id}: ${it.source}`);
+    }
+  }
+}
 
 // meta.json
 if (!DATE.test(meta.last_updated ?? '')) err('meta', 'last_updated must be YYYY-MM-DD');

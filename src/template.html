@@ -162,6 +162,20 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
 .toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 0.5rem 1rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.15s; font-size: 0.92rem; }
 .toast.show { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* Top topics (automatic, unreviewed) */
+#trends { padding-top: 1.25rem; padding-bottom: 0.25rem; }
+#trends[hidden] { display: none; }
+.trend-note { color: var(--muted); font-size: 0.85rem; margin: -0.4rem 0 0.75rem; }
+.trend-list { list-style: none; counter-reset: t; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0.75rem; }
+.trend { counter-increment: t; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 0.7rem 0.85rem 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.trend h3 { margin: 0; font: 700 1.02rem/1.25 var(--serif); display: flex; gap: 0.5rem; align-items: baseline; }
+.trend h3::before { content: counter(t); color: var(--accent); font-size: 1.1rem; }
+.trend .tn { font-size: 0.8rem; color: var(--muted); }
+.trend ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.trend li { font-size: 0.9rem; line-height: 1.35; overflow-wrap: anywhere; }
+.trend li .sm { display: block; color: var(--muted); font-size: 0.78rem; }
+.trend li .sm a { color: var(--muted); }
+.trend .rel { align-self: flex-start; margin-top: auto; padding: 0.25rem 0; }
 @media print { .filters-panel, .search-row, .card-actions, .theme-btn { display: none; } .detail[hidden] { display: block !important; } }
 </style>
 </head>
@@ -173,6 +187,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
       <h1>AI Playbook</h1>
       <p>__COUNT__ sourced techniques for getting better results from AI tools. Updated __UPDATED__.</p>
       <nav aria-label="Page sections">
+        <a href="#trends" id="nav-trends" hidden>Top topics</a>
         <a href="#start">Start here</a>
         <a href="#results">All strategies</a>
         <a href="#about">About</a>
@@ -188,6 +203,12 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
 </header>
 
 <main>
+  <section id="trends" class="wrap" aria-labelledby="trends-h" hidden>
+    <h2 class="sec" id="trends-h"><span>Top topics this week</span> <small id="trends-when"></small></h2>
+    <p class="trend-note" id="trends-note"></p>
+    <ol class="trend-list" id="trend-list"></ol>
+  </section>
+
   <section id="start" class="wrap" aria-labelledby="start-h">
     <h2 class="sec" id="start-h"><span>Start here</span> <small>the seven with the biggest payoff for most people</small></h2>
     <ol class="start-list" id="start-list"></ol>
@@ -237,6 +258,8 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
           <p class="stats" id="stats"></p>
           <h3>Known gaps</h3>
           <ul id="gaps"></ul>
+          <h3>Top topics</h3>
+          <p>A scheduled job refreshes the top-topics list weekly. It does not change the strategies, which a person reviews before they are added. <span id="trend-method"></span></p>
         </div>
       </div>
     </div>
@@ -537,6 +560,41 @@ const DATA = /*__DATA__*/null;
   const syncDetails = () => { $('#filters-details').open = mq.matches; };
   syncDetails(); mq.addEventListener('change', syncDetails);
 
+
+  // ---------- Top topics (automatic, unreviewed) ----------
+  function renderTrends() {
+    const T = DATA.trends;
+    if (!T || !T.topics || !T.topics.length) return;
+    const okSources = T.sources.filter((x) => x.ok).map((x) => x.label);
+    const failed = T.sources.filter((x) => !x.ok).map((x) => x.label);
+    $('#trends-when').textContent = `collected ${fmtDate(T.generated_at.slice(0, 10))} from ${okSources.join(' and ')}`;
+    $('#trends-note').textContent = `What people are discussing and building in AI over the last ${T.window_days} days, grouped automatically by keyword. These links are not reviewed and are not playbook advice.${failed.length ? ` ${failed.join(' and ')} could not be reached this time.` : ''} See About for how they are ranked.`;
+    const countFor = (q) => { const tk = q.toLowerCase().split(/\s+/); return S.filter((s) => tk.every((t) => s._hay.includes(t))).length; };
+    $('#trend-list').innerHTML = T.topics.slice(0, 6).map((t) => {
+      const n = countFor(t.q);
+      const parts = [t.hn ? `${t.hn} ${t.hn === 1 ? 'story' : 'stories'}` : '', t.gh ? `${t.gh} new ${t.gh === 1 ? 'repo' : 'repos'}` : ''].filter(Boolean).join(' · ');
+      const items = t.items.slice(0, 3).map((it) => {
+        const stat = it.source === 'github' ? `GitHub · ${it.stars.toLocaleString('en')} stars` : `Hacker News · ${it.points.toLocaleString('en')} points`;
+        const disc = it.discussion && it.discussion !== it.url ? ` · <a href="${esc(it.discussion)}" rel="noopener nofollow">discussion</a>` : '';
+        return `<li><a href="${esc(it.url)}" rel="noopener nofollow">${esc(it.title.length > 110 ? it.title.slice(0, 105).replace(/\s+\S*$/, '') + '…' : it.title)}</a><span class="sm">${stat} · ${fmtDate(it.date)}${disc}</span></li>`;
+      }).join('');
+      const rel = n ? `<button type="button" class="link-btn rel" data-q="${esc(t.q)}">${n} related playbook ${n === 1 ? 'strategy' : 'strategies'}</button>` : '';
+      return `<li class="trend"><h3>${esc(t.label)}</h3><span class="tn">${parts}</span><ul>${items}</ul>${rel}</li>`;
+    }).join('');
+    $('#trends').hidden = false;
+    $('#nav-trends').hidden = false;
+    $('#trend-list').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-q]');
+      if (!b) return;
+      state.q = b.dataset.q;
+      $('#q').value = state.q;
+      render();
+      $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#results').focus({ preventScroll: true });
+    });
+    $('#trend-method').textContent = T.method;
+  }
+
   // ---------- About ----------
   $('#method').innerHTML = META.method.map((p) => `<p>${esc(p)}</p>`).join('');
   $('#gaps').innerHTML = META.known_gaps.map((g) => `<li>${esc(g)}</li>`).join('');
@@ -550,6 +608,7 @@ const DATA = /*__DATA__*/null;
   readUrl();
   $('#q').value = state.q;
   renderStart();
+  renderTrends();
   render();
   const m = location.hash.match(/^#s-(.+)$/);
   if (m) openStrategy(decodeURIComponent(m[1]), true);
