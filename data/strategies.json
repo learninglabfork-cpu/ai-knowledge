@@ -1819,6 +1819,15 @@
           "last_commit": "2026-12-17"
         },
         "official": true
+      },
+      {
+        "title": "The Complete Guide to pstack Pt. 1 (verification)",
+        "url": "https://x.com/poteto/status/2094457600259842065",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-08-31",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 1 lists agent-friendly CLI traits: descriptive errors saying what to do instead, subcommands for gradual disclosure, JSON output."
       }
     ]
   },
@@ -3360,6 +3369,24 @@
         "published": "2026-12-16",
         "accessed": "2026-12-18",
         "evidence_note": "Says the team gave Claude a goal, the logs and telemetry to check its work during the migration."
+      },
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2: each plan task is built around proof; tests alone are not enough, the agent must run the code and see it work."
+      },
+      {
+        "title": "The Complete Guide to pstack Pt. 1 (verification)",
+        "url": "https://x.com/poteto/status/2094457600259842065",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-08-31",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 1: verification lets an agent close the loop without you being the bottleneck."
       }
     ]
   },
@@ -4755,7 +4782,7 @@
     ],
     "level": "beginner",
     "evidence": "official",
-    "disagreement": null,
+    "disagreement": "Lauren Tan argues that abstract plans can give an illusion of progress and prefers settling designs with code prototypes before writing a plan; see 'Prototype several options in code instead of polishing plans'.",
     "sources": [
       {
         "title": "Plan Mode (Gemini CLI docs)",
@@ -4780,6 +4807,15 @@
         "published": "2026-01-31",
         "accessed": "2026-12-18",
         "evidence_note": "Recommends starting complex tasks in plan mode and re-planning when something goes sideways. Post predates the 6-month window; supporting source only."
+      },
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2 critiques plan modes for over-specifying implementation and under-specifying everything else."
       }
     ]
   },
@@ -4854,7 +4890,7 @@
     ],
     "level": "intermediate",
     "evidence": "official",
-    "disagreement": null,
+    "disagreement": "Lauren Tan recommends against local worktrees for heavy parallelism because each copy uses disk and machine resources (she suggests about 10 agents as a practical ceiling), and prefers cloud agents that each get their own machine. Her post describes Cursor's cloud agents in the first person ('we'), so read it as coming from that product's side.",
     "sources": [
       {
         "title": "Git Worktrees (Gemini CLI docs)",
@@ -4879,6 +4915,15 @@
         "published": "2026-01-31",
         "accessed": "2026-12-18",
         "evidence_note": "Calls running 3-5 worktrees with parallel Claude sessions the team's top productivity tip. Post predates the 6-month window; supporting source only."
+      },
+      {
+        "title": "The Complete Guide to pstack Pt. 1 (verification)",
+        "url": "https://x.com/poteto/status/2094457600259842065",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-08-31",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 1 recommends cloud agents over local worktrees for parallelism, citing local disk and resource limits."
       }
     ]
   },
@@ -5093,6 +5138,266 @@
           "last_commit": "2026-12-15"
         },
         "official": true
+      }
+    ]
+  },
+  {
+    "id": "build-cli-agents-drive-your-app",
+    "title": "Build a small CLI that lets agents drive your app",
+    "summary": "Give agents a scripted tool to launch, click through, screenshot, trace and inspect your running app, instead of hoping they improvise throwaway scripts. Agents can then check their own changes end to end, and so can non-engineers using them.",
+    "how_to": [
+      "Have the agent write a small CLI over your app's debugging hooks (e.g. Chrome DevTools Protocol for Electron or web, the simulator for iOS).",
+      "Cover health checks, navigation, interaction, screenshots, accessibility snapshots, perf traces and feature flags.",
+      "Make it agent-friendly: subcommands that reveal options gradually, rich --help, JSON output, --dry-run on anything destructive, and errors that say what to do instead.",
+      "Wrap it in a verification skill and ask for a video or screenshots as proof with every change.",
+      "Maintain it like critical infrastructure; once it is reliable, use it to fan out repeat runs for perf comparisons or to reproduce user reports automatically."
+    ],
+    "example": {
+      "text": "node tools/control-app.mjs doctor            # is the dev build healthy?\nnode tools/control-app.mjs new-session\nnode tools/control-app.mjs press \"Meta+KeyN\"\nnode tools/control-app.mjs snapshot          # accessibility tree as JSON\nnode tools/control-app.mjs screenshot /tmp/proof.png\nnode tools/control-app.mjs trace --out /tmp/load.json\nnode tools/control-app.mjs feature-flag rooms_v2 on --dry-run\n\nPrompt: build <feature>. Use the control-app skill to verify your change and show me screenshots or a video as proof.",
+      "kind": "code",
+      "origin": "adapted"
+    },
+    "when_to_use": "Apps where 'it compiles and tests pass' is not proof it works: desktop, web and mobile UIs, performance work, bug reproduction.",
+    "when_not_to_use": "Libraries or back-end code that a test suite already exercises end to end; the CLI is real engineering effort to build and keep current.",
+    "category": "Coding agents",
+    "tools": [
+      "Any coding agent",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "advanced",
+    "evidence": "community",
+    "disagreement": null,
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 1 (verification)",
+        "url": "https://x.com/poteto/status/2094457600259842065",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-08-31",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 1 calls a verification skill the most critical tool, recommends a scripted CLI over markdown, and lists the agent-friendly CLI properties (dry-run, subcommands, descriptive errors, JSON, --help)."
+      },
+      {
+        "title": "verification-skill-example (README and SKILL.md)",
+        "url": "https://github.com/poteto/verification-skill-example/blob/main/README.md",
+        "publisher": "Lauren Tan (poteto)",
+        "type": "github",
+        "published": null,
+        "accessed": "2026-12-18",
+        "repo": {
+          "full_name": "poteto/verification-skill-example",
+          "stars": null,
+          "last_commit": "2026-07-30"
+        },
+        "official": false,
+        "evidence_note": "Example skill documents the command surface: doctor, drive, screenshot, cleanup, and evidence capture per change."
+      }
+    ]
+  },
+  {
+    "id": "keep-feature-map-agents-reach-features",
+    "title": "Keep a feature map so agents can find features",
+    "summary": "Maintain a short markdown index of your app's features: what each does, how a user reaches it, how to drive it with your tooling, and its known gotchas. Agents open one small file for the area they change instead of rediscovering the app every time.",
+    "how_to": [
+      "Create a features README that lists every major area and links to one short file per area.",
+      "In each file answer the same four questions: what exists, how a user gets there, how to drive it with your verification tooling, and what usually misleads.",
+      "Reference the map from your verification skill or agent instructions so agents load only the file they need.",
+      "Fix drift in the same PR as the UI change, and run a scheduled maintenance pass to catch what was missed."
+    ],
+    "example": {
+      "text": "# Preferences\nFull-screen preferences overlay and its tabs.\n\n## How to get to it (user POV)\nClick the gear next to the avatar, or press Cmd/Ctrl+,. Escape closes it.\n\n## Driving it\nnode tools/control-app.mjs press \"Meta+Comma\"\nnode tools/control-app.mjs snapshot\n\n## Gotchas\n- While settings is open, Cmd/Ctrl+K searches settings, not the global palette.\n- Some tabs depend on the account plan; skip them with a stated reason.",
+      "kind": "config",
+      "origin": "adapted"
+    },
+    "when_to_use": "Apps with many screens or flows, where agents waste tokens hunting for how to reach the feature they changed.",
+    "when_not_to_use": "Small apps whose features an agent can find by reading a router file in seconds.",
+    "category": "Context management",
+    "tools": [
+      "Any coding agent",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "intermediate",
+    "evidence": "community",
+    "disagreement": null,
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 1 (verification)",
+        "url": "https://x.com/poteto/status/2094457600259842065",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-08-31",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 1 introduces the Feature Map: searchable markdown of features, how to reach them, and how to drive them, maintained daily."
+      },
+      {
+        "title": "verification-skill-example (README and SKILL.md)",
+        "url": "https://github.com/poteto/verification-skill-example/blob/main/README.md",
+        "publisher": "Lauren Tan (poteto)",
+        "type": "github",
+        "published": null,
+        "accessed": "2026-12-18",
+        "repo": {
+          "full_name": "poteto/verification-skill-example",
+          "stars": null,
+          "last_commit": "2026-07-30"
+        },
+        "official": false,
+        "evidence_note": "README explains why a scoped feature map beats a wiki for agents and the four questions each feature file answers."
+      }
+    ]
+  },
+  {
+    "id": "ask-agent-restate-problem-own-words",
+    "title": "Ask the agent to restate the problem first",
+    "summary": "Before any code, have the agent read the bug report or thread and explain the underlying issue in plain words. You catch misreadings early and avoid steering it with your own possibly wrong hypothesis.",
+    "how_to": [
+      "Point the agent at the raw report (issue, Slack thread, logs) without adding your own theory.",
+      "Ask it to restate the underlying problem in plain language and stop.",
+      "Correct any red herring before it starts writing code.",
+      "After it builds something, ask it to teach you why it chose this approach over a named alternative and what it traded off."
+    ],
+    "example": {
+      "text": "Read this thread. Restate in your own words, in plain English, what you think the underlying issue is. Don't change any code yet.\n\n(later)\nTeach me why you implemented it this way and not <other approach>. What trade-offs did you make, and why?",
+      "kind": "prompt",
+      "origin": "adapted"
+    },
+    "when_to_use": "Bug reports, noisy discussions and unfamiliar code, where the stated symptom may not be the real problem.",
+    "when_not_to_use": "Tiny, unambiguous changes where the restatement just repeats your request.",
+    "category": "Accuracy & reasoning",
+    "tools": [
+      "Any LLM",
+      "Any coding agent"
+    ],
+    "level": "beginner",
+    "evidence": "community",
+    "disagreement": null,
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2 describes the 'indirect prompt': have the agent restate a Slack thread in its own words, and use /teach to explain trade-offs."
+      }
+    ]
+  },
+  {
+    "id": "seed-new-sessions-past-transcripts-history",
+    "title": "Seed new sessions from past transcripts and project history",
+    "summary": "A fresh session forgets the context a previous one built up. Pull in your recent transcripts on the same problem and the project's history (commits, PR reviews, tickets, design docs) so the agent knows what was tried and why the code looks the way it does.",
+    "how_to": [
+      "When a task continues earlier work, point the agent at the earlier transcript or ask it to summarise it first.",
+      "To learn why code is the way it is, ask it to check git history and PR review comments, and linked tickets or design docs if it can reach them.",
+      "Ask it to cite what it found (commits, PRs, threads) rather than guessing intent.",
+      "Then give the new task."
+    ],
+    "example": {
+      "text": "Recall the work I did yesterday on the virtualization bugs (see last session's transcript). Then use git log, blame and the PR review comments to explain why the list renderer measures rows the way it does, citing commits. Then read this new bug report.",
+      "kind": "prompt",
+      "origin": "adapted"
+    },
+    "when_to_use": "Multi-day projects and code with non-obvious history, such as odd workarounds or pinned versions.",
+    "when_not_to_use": "Unrelated new tasks, where old context only distracts (start clean instead).",
+    "category": "Context management",
+    "tools": [
+      "Any coding agent",
+      "Cursor",
+      "Claude Code"
+    ],
+    "level": "intermediate",
+    "evidence": "community",
+    "disagreement": null,
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2 describes /recall (pull context from past chat transcripts) and /why (query git history, PR comments, tickets, docs for intent)."
+      }
+    ]
+  },
+  {
+    "id": "prototype-options-code-instead-abstract-plans",
+    "title": "Prototype several options in code instead of polishing plans",
+    "summary": "Abstract plans can look thorough while settling nothing. Have the agent build quick throwaway variants, measure or screenshot each, and choose with evidence; for big designs, have it sketch competing interfaces and judge them before implementing.",
+    "how_to": [
+      "Ask for two or three throwaway variants, behind a simple switcher in the app or in a scratch directory.",
+      "Have the agent drive each variant, capture screenshots or timings, and compare.",
+      "For larger designs, have it sketch call sites and type signatures for competing approaches (optionally from different models) and judge them against a rubric.",
+      "If implementation needs escape hatches like forced casts, or the same workaround keeps recurring, scrap the design and start over.",
+      "Only then turn the chosen design into a step-by-step plan of small, verifiable PRs."
+    ],
+    "example": {
+      "text": "Prototype three options for the new dropdown menu behind a temporary switcher. Drive each one, take screenshots and measure open latency, then recommend one with the evidence. Don't polish anything yet.",
+      "kind": "prompt",
+      "origin": "adapted"
+    },
+    "when_to_use": "UI and interaction work, new subsystems, and any design where reviewers would otherwise argue over hypotheticals.",
+    "when_not_to_use": "Changes where only one reasonable approach exists, or where prototypes are expensive to build or run.",
+    "category": "Coding agents",
+    "tools": [
+      "Any coding agent",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ],
+    "level": "intermediate",
+    "evidence": "community",
+    "disagreement": "Lauren Tan argues abstract plans give an illusion of progress and that adversarial review of abstract plans produces invented risks; Claude Code and Gemini CLI docs recommend reviewing a written plan in a read-only plan mode before edits. She still writes a plan, but after prototyping settles the design.",
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2: plan through code with the prototyping playbook and /architect (parallel design sketches, cross-judging, scrap when wrong); abstract plans give an illusion of progress."
+      }
+    ]
+  },
+  {
+    "id": "write-readme-tutorial-first-then-build",
+    "title": "Write the README or tutorial first, then build",
+    "summary": "For a package or API others will use, have the agent write the usage docs before the code. Describing the API to a hypothetical user exposes awkward design early, and the finished docs give the agent a concrete target to check itself against.",
+    "how_to": [
+      "Ask the agent for a tutorial showing how someone would use the new package, before any implementation.",
+      "Keep document types separate: tutorial, how-to guide, reference, and explanation (the Diátaxis split).",
+      "Revise the API until the tutorial reads simply.",
+      "Then have the agent implement to make the tutorial true, and verify it against the docs."
+    ],
+    "example": {
+      "text": "Before writing any code, write a short tutorial showing how a developer would use the new virtualization package in a React app. Keep it a tutorial only: no API reference or design rationale. I'll review the API shape it implies before you implement.",
+      "kind": "prompt",
+      "origin": "adapted"
+    },
+    "when_to_use": "Shared libraries, internal frameworks, public APIs and CLIs.",
+    "when_not_to_use": "Internal one-off code that no one else will call.",
+    "category": "Coding agents",
+    "tools": [
+      "Any coding agent",
+      "Any LLM"
+    ],
+    "level": "intermediate",
+    "evidence": "community",
+    "disagreement": null,
+    "sources": [
+      {
+        "title": "The Complete Guide to pstack Pt. 2 (research, planning, prototyping)",
+        "url": "https://x.com/poteto/status/2097732320606507506",
+        "publisher": "Lauren Tan (@poteto) on X",
+        "type": "x-post",
+        "published": "2026-09-09",
+        "accessed": "2026-12-18",
+        "evidence_note": "Part 2 recommends README-driven development (writing a tutorial first) and the Diátaxis split via a /technical-writing skill."
       }
     ]
   }
