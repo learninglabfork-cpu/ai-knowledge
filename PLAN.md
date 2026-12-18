@@ -17,6 +17,8 @@ Date started: 2026-12-17. Time window: 2026-06-17 onward, plus older pages that 
 ## Candidate categories (final set will follow the findings)
 Prompt structure · Context engineering · Reasoning & output control · Agents & tool use · Coding agents · Evals & iteration · Cost & latency · Safety & reliability
 
+Final categories (emerged from the findings): Prompt writing · Accuracy & reasoning · Context management · Agents & tools · Coding agents · Evals & iteration · Cost & latency · Safety & control.
+
 ## Data
 `data/strategies.json` — schema per task brief. Validator `scripts/validate.mjs` (schema, duplicate IDs, URL resolution; 403/429 → "check manually").
 

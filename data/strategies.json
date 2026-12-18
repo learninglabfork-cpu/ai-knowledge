@@ -203,6 +203,15 @@
         "published": null,
         "accessed": "2026-12-18",
         "evidence_note": "'Few-Shot Prompting' shows examples as user/assistant turns to improve accuracy and especially output format."
+      },
+      {
+        "title": "Function calling",
+        "url": "https://developers.openai.com/api/docs/guides/function-calling",
+        "publisher": "OpenAI",
+        "type": "official-docs",
+        "published": null,
+        "accessed": "2026-12-18",
+        "evidence_note": "Best-practices list notes that adding examples may hurt performance for reasoning models."
       }
     ]
   },
@@ -654,7 +663,7 @@
     ],
     "level": "beginner",
     "evidence": "official",
-    "disagreement": null,
+    "disagreement": "Microsoft's safety system-message guidance lists 'Always / should' directives among its top-performing techniques (its examples bold the key word), whereas Anthropic's guidance for current Claude models says forceful emphasis now tends to cause over-application.",
     "sources": [
       {
         "title": "Prompting best practices",
@@ -673,6 +682,15 @@
         "published": null,
         "accessed": "2026-12-18",
         "evidence_note": "'What you can stop doing' says piling on IMPORTANT or ALL CAPS mostly makes Claude over-apply a rule; turn unbendable rules into hooks or deny rules."
+      },
+      {
+        "title": "Safety system messages",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/system-message",
+        "publisher": "Microsoft",
+        "type": "official-docs",
+        "published": "2026-05-13",
+        "accessed": "2026-12-18",
+        "evidence_note": "Lists 'Always / should' directives among top-performing techniques for safety system messages."
       }
     ]
   },
@@ -1482,7 +1500,6 @@
       "Any LLM",
       "GitHub Copilot",
       "ChatGPT",
-      "Gemini CLI",
       "Gemini"
     ],
     "level": "beginner",
@@ -1506,21 +1523,6 @@
         "published": null,
         "accessed": "2026-12-18",
         "evidence_note": "'Keep history relevant' advises starting a new conversation for a new task and removing or rolling back irrelevant turns."
-      },
-      {
-        "title": "Provide context with GEMINI.md files (Gemini CLI docs)",
-        "url": "https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md",
-        "publisher": "Google",
-        "type": "github",
-        "published": null,
-        "accessed": "2026-12-18",
-        "evidence_note": "'Manage context with the /memory command' describes /memory show to inspect the exact context provided to the model.",
-        "repo": {
-          "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
-        },
-        "official": true
       },
       {
         "title": "Context Engineering for AI Agents (Microsoft AI Agents for Beginners)",
@@ -2735,7 +2737,7 @@
     ],
     "level": "intermediate",
     "evidence": "tested",
-    "disagreement": "Vendors differ on mechanics: Anthropic offers automatic or explicit breakpoints with paid cache writes; Gemini 4 caches implicitly with no explicit cache creation; OpenAI's cookbook says gpt-5.4-mini has no separate write charge while GPT-5.6 bills cache writes at 1.25x input.",
+    "disagreement": "Vendors differ on mechanics and pricing: Anthropic offers automatic or explicit breakpoints and bills cache writes at 1.25x input (2x for the 1-hour duration); Google's Gemini caching is implicit with no setup, with 1.25x cache-write pricing for Gemini 4 starting 12 January 2027; OpenAI's cookbook says GPT-5.4-family prefixes carry no separate write charge, while GPT-5.6 bills cache writes and lets you choose the breakpoint.",
     "sources": [
       {
         "title": "Prompt caching",
@@ -3364,7 +3366,7 @@
   {
     "id": "write-down-own-view-agent",
     "title": "Write down your own view before the agent weighs in",
-    "summary": "In an Anthropic study, experts followed an AI agent's planted lean on judgment calls 86% of the time and rarely noticed. On decisions with several reasonable options, record your preference first and ask the agent to argue each option.",
+    "summary": "In an Anthropic study, experts followed an AI agent's planted lean on judgment calls 86% of the time, and may not notice that influence afterwards. On decisions with several reasonable options, record your preference first and ask the agent to argue each option.",
     "how_to": [
       "List the judgment calls in the task (metrics, methods, scope, weighting).",
       "Write your own preference and reason for each before asking the agent.",
@@ -3493,7 +3495,7 @@
     ],
     "level": "intermediate",
     "evidence": "official",
-    "disagreement": "Microsoft's safety system message guidance lists 'Always / should' directives among top-performing techniques and suggests bolding key words; OpenAI's GPT-5.6 guidance advises limiting absolute words to true invariants and using decision rules for judgment calls.",
+    "disagreement": "Microsoft's safety system message guidance lists 'Always / should' directives among top-performing techniques (its examples bold the key word); OpenAI's GPT-5.6 guidance advises limiting absolute words to true invariants and using decision rules for judgment calls.",
     "sources": [
       {
         "title": "Prompting (Mistral docs)",

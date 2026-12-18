@@ -12,7 +12,7 @@
 </script>
 <style>
 :root {
-  --bg: #f6f4ee; --surface: #fffdf8; --ink: #1a1c1e; --muted: #50565c; --rule: #d6d1c4; --rule-strong: #a9a294;
+  --bg: #f6f4ee; --surface: #fffdf8; --ink: #1a1c1e; --muted: #50565c; --rule: #d6d1c4; --rule-strong: #857d6f;
   --accent: #0a5c58; --accent-ink: #ffffff; --accent-soft: #e1eeec; --focus: #b34700;
   --ev-official: #0a5c58; --ev-tested: #7a4300; --ev-community: #4a535b;
   --code-bg: #efece4; --mark: #fbe7a6;
@@ -23,7 +23,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #4d555b;
+    --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #6f787e;
     --accent: #6cc9c0; --accent-ink: #0d1716; --accent-soft: #1d2f2e; --focus: #ffb26b;
     --ev-official: #6cc9c0; --ev-tested: #e6ad62; --ev-community: #b3bbc2;
     --code-bg: #232729; --mark: #5a4a12;
@@ -31,7 +31,7 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #4d555b;
+  --bg: #131516; --surface: #1b1e20; --ink: #e9e7e2; --muted: #a9afb4; --rule: #30363a; --rule-strong: #6f787e;
   --accent: #6cc9c0; --accent-ink: #0d1716; --accent-soft: #1d2f2e; --focus: #ffb26b;
   --ev-official: #6cc9c0; --ev-tested: #e6ad62; --ev-community: #b3bbc2;
   --code-bg: #232729; --mark: #5a4a12;
@@ -54,7 +54,8 @@ header.site { border-bottom: 2px solid var(--ink); padding: 1rem 0 0.75rem; }
 .masthead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; }
 .masthead h1 { font: 700 1.6rem/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
 .masthead p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1 1 18rem; }
-.masthead nav { display: flex; gap: 1rem; align-items: center; font-size: 0.9rem; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; font-size: 0.9rem; }
+.masthead nav a, .theme-btn { white-space: nowrap; }
 .theme-btn { background: none; border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.25rem 0.6rem; cursor: pointer; }
 .theme-btn:hover { border-color: var(--ink); }
 
@@ -65,19 +66,20 @@ header.site { border-bottom: 2px solid var(--ink); padding: 1rem 0 0.75rem; }
 .kbd { font: 0.8rem var(--mono); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 0 0.3rem; color: var(--muted); }
 .hint { color: var(--muted); font-size: 0.85rem; margin: 0.35rem 0 0; }
 
-h2.sec { font: 700 1.25rem/1.2 var(--serif); margin: 0 0 0.75rem; display: flex; align-items: baseline; gap: 0.75rem; }
+h2.sec { font: 700 1.25rem/1.2 var(--serif); margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem; }
+h2.sec > :first-child { white-space: nowrap; }
 h2.sec small { font: 400 0.85rem var(--sans); color: var(--muted); }
 
 /* Start here */
-#start { padding: 1.25rem 0 0.5rem; }
+#start { padding-top: 1.25rem; padding-bottom: 0.5rem; }
 .start-list { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 1.5rem; }
-.start-list li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 0.1rem 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
+.start-list li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; align-content: start; gap: 0.1rem 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--rule); }
 .start-list li::before { content: counter(s); font: 700 1.3rem/1.2 var(--serif); color: var(--accent); grid-row: span 2; }
 .start-list a { font-weight: 650; }
 .start-list p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
 /* Layout */
-.layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem 0 3rem; }
+.layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; padding-top: 1rem; padding-bottom: 3rem; }
 @media (min-width: 900px) { .layout { grid-template-columns: 250px 1fr; } .filters-panel { position: sticky; top: 0.5rem; max-height: calc(100vh - 1rem); overflow: auto; } }
 
 /* Filters */
@@ -130,7 +132,7 @@ legend { font-weight: 650; font-size: 0.85rem; text-transform: uppercase; letter
 .detail h4:first-child { margin-top: 0; }
 .detail ol { margin: 0; padding-left: 1.4rem; }
 .detail ol li { margin-bottom: 0.3rem; }
-.when { display: grid; grid-template-columns: 1fr; gap: 0.5rem 1.25rem; margin: 0; }
+.when { display: grid; grid-template-columns: 1fr; gap: 0.5rem 1.25rem; margin: 0.9rem 0 0; }
 @media (min-width: 640px) { .when { grid-template-columns: 1fr 1fr; } }
 .when dt { font-weight: 650; font-size: 0.9rem; }
 .when dd { margin: 0; }
@@ -187,7 +189,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
 
 <main>
   <section id="start" class="wrap" aria-labelledby="start-h">
-    <h2 class="sec" id="start-h">Start here <small>the seven with the biggest payoff for most people</small></h2>
+    <h2 class="sec" id="start-h"><span>Start here</span> <small>the seven with the biggest payoff for most people</small></h2>
     <ol class="start-list" id="start-list"></ol>
   </section>
 
@@ -216,7 +218,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
 
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      <h2 class="sec" id="about-h">About this page</h2>
+      <h2 class="sec" id="about-h"><span>About this page</span></h2>
       <div class="cols">
         <div>
           <h3>Method</h3>
@@ -225,12 +227,12 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
           <dl class="legend">
             <div><dt class="ev ev-official">Official</dt> <dd>— recommended in documentation or engineering writing from the vendor that makes the tool.</dd></div>
             <div><dt class="ev ev-tested">Tested</dt> <dd>— a source publishes measured results (an eval, benchmark or A/B comparison) for the technique.</dd></div>
-            <div><dt class="ev ev-community">Community</dt> <dd>— practitioner advice from a named person or maintained repo, without published measurements.</dd></div>
+            <div><dt class="ev ev-community">Community</dt> <dd>— practitioner advice from a named person or maintained repo, without published measurements. (None at present: every community-sourced tip found was also backed by official guidance.)</dd></div>
           </dl>
         </div>
         <div>
           <h3>Last updated</h3>
-          <p><time datetime="__UPDATED__">__UPDATED__</time>. Sources were opened and read between the dates shown on each source as "accessed".</p>
+          <p><time datetime="__UPDATED__">__UPDATED__</time>. Each source shows the date it was last opened and read ("accessed").</p>
           <h3>Coverage</h3>
           <p class="stats" id="stats"></p>
           <h3>Known gaps</h3>
@@ -279,7 +281,7 @@ const DATA = /*__DATA__*/null;
     { key: 'cat', label: 'Category', values: catOrder, get: (s) => [s.category], fmt: (v) => v },
     { key: 'tool', label: 'Tool', values: Object.keys(toolCounts).sort((a, b) => toolCounts[b] - toolCounts[a] || a.localeCompare(b)), get: (s) => s.tools, fmt: (v) => v, collapse: 8 },
     { key: 'level', label: 'Level', values: LEVEL_ORDER, get: (s) => [s.level], fmt: cap },
-    { key: 'ev', label: 'Evidence', values: EV_ORDER, get: (s) => [s.evidence], fmt: (v) => EV_LABEL[v] },
+    { key: 'ev', label: 'Evidence', values: EV_ORDER.filter((v) => S.some((s) => s.evidence === v)), get: (s) => [s.evidence], fmt: (v) => EV_LABEL[v] },
     { key: 'src', label: 'Source type', values: Object.keys(SRC_LABEL).filter((k) => S.some((s) => s._srcTypes.includes(k))), get: (s) => s._srcTypes, fmt: (v) => SRC_LABEL[v] },
   ];
 

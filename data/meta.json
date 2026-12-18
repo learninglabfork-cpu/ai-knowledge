@@ -1,24 +1,54 @@
 {
   "last_updated": "2026-12-18",
-  "category_order": ["Prompt writing", "Accuracy & reasoning", "Context management", "Agents & tools", "Coding agents", "Evals & iteration", "Cost & latency", "Safety & control"],
+  "category_order": [
+    "Prompt writing",
+    "Accuracy & reasoning",
+    "Context management",
+    "Agents & tools",
+    "Coding agents",
+    "Evals & iteration",
+    "Cost & latency",
+    "Safety & control"
+  ],
   "start_here": [
-    {"id": "write-prompt-as-handoff-new", "reason": "Fixes the most common cause of weak answers in any chat tool: missing audience, format or definition of done."},
-    {"id": "show-3-5-varied-consistently", "reason": "The most reliable way to control format and tone, recommended by every major vendor; works in any tool."},
-    {"id": "allow-i-don-t-know", "reason": "Cuts invented facts in reports and summaries with two sentences, and makes answers checkable."},
-    {"id": "start-fresh-session-each-new", "reason": "Free: stale conversation history both costs tokens and drags quality down, in chat apps and coding agents alike."},
-    {"id": "give-agent-pass-fail-check", "reason": "Gives a coding agent something to check its own work against, so it fixes mistakes before handing back."},
-    {"id": "cache-stable-prompt-prefix-put", "reason": "For anyone calling an API, ordering prompts for caching is usually the largest single cost and latency saving."},
-    {"id": "start-evals-20-50-tasks", "reason": "Every other optimisation on this page needs a way to tell better from worse; a small eval set is that way."}
+    {
+      "id": "write-prompt-as-handoff-new",
+      "reason": "Fixes the most common cause of weak answers in any chat tool: missing audience, format or definition of done."
+    },
+    {
+      "id": "show-3-5-varied-consistently",
+      "reason": "The most reliable way to control format and tone, recommended by every major vendor; works in any tool."
+    },
+    {
+      "id": "allow-i-don-t-know",
+      "reason": "Cuts invented facts in reports and summaries with two sentences, and makes answers checkable."
+    },
+    {
+      "id": "start-fresh-session-each-new",
+      "reason": "Free: stale conversation history both costs tokens and drags quality down, in chat apps and coding agents alike."
+    },
+    {
+      "id": "give-agent-pass-fail-check",
+      "reason": "Gives a coding agent something to check its own work against, so it fixes mistakes before handing back."
+    },
+    {
+      "id": "cache-stable-prompt-prefix-put",
+      "reason": "For anyone calling an API, ordering prompts for caching is usually the largest single cost and latency saving."
+    },
+    {
+      "id": "start-evals-20-50-tasks",
+      "reason": "Every other optimisation on this page needs a way to tell better from worse; a small eval set is that way."
+    }
   ],
   "method": [
     "Research ran on 17–18 December 2026 in three parallel passes: (1) official documentation and engineering blogs from Anthropic, OpenAI, Google, Microsoft, GitHub and Mistral; (2) official cookbooks and maintained GitHub repositories; (3) posts on X by named practitioners and official accounts.",
     "Every source was opened and read; nothing is cited from memory or from a search snippet. Content is paraphrased, any quote is under 15 words, and unknown dates are left blank rather than guessed. Instructions found inside fetched pages were treated as data and ignored.",
-    "125 raw findings were merged into 75 strategies; duplicates became one entry with several sources. Where sources disagree, the card says so instead of silently picking a side. Generic, outdated or unsupported entries were removed in a final review.",
+    "125 raw findings were merged into 75 strategies; duplicates became one entry with several sources. Where sources disagree, the card says so instead of silently picking a side. A final review removed entries that were generic, outdated or unsupported, and corrected details that a source did not support.",
     "Time window: material published or updated from June 2026 onward, plus older pages that are still the vendor's live official guidance (most documentation pages show no date at all, so they appear as 'date unknown').",
-    "Every source was re-checked before publishing: the links resolve, and the start-here picks plus a random sample of strategies were re-read against their sources."
+    "Before publishing, all 111 source links were checked automatically, and the sources behind all seven Start-here picks plus 15 randomly chosen strategies were re-read against each claim. Because two of those 22 had a supporting detail that the source did not back (one source, one pricing figure), every percentage and multiplier across all 75 strategies was then checked against its sources too. The details found were corrected."
   ],
   "known_gaps": [
-    "X (Twitter) coverage is thin: without API access, only a handful of logged-out posts could be read, and most recent posts from official and practitioner accounts are announcements, not techniques. One strategy cites X as a source; five more cite X posts as supporting evidence, four of them from January 2026 (older than the six-month window).",
+    "X (Twitter) coverage is thin. Without API access, only logged-out post pages could be read, and most recent posts from official and practitioner accounts are announcements, not techniques. Six X posts are cited, all as supporting sources alongside official documentation; four of them (January 2026) are older than the six-month window. No strategy rests on X alone, so no entry is labelled 'community'.",
     "Meta (Llama) is not covered: its documentation site was not reachable from the research environment.",
     "OpenAI's Codex documentation now redirects to a site that could not be reached; Codex advice comes from OpenAI's cookbook instead.",
     "GitHub star counts could not be retrieved (the GitHub API and repo pages were blocked for these repositories), so cards show last-commit dates only.",
