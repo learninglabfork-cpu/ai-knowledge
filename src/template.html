@@ -162,6 +162,39 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
 .toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 0.5rem 1rem; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity 0.15s; font-size: 0.92rem; }
 .toast.show { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* AI fundamentals */
+#fundamentals { border-top: 2px solid var(--ink); padding: 1.25rem 0 2rem; }
+#fundamentals .lead { color: var(--muted); max-width: 75ch; margin: -0.3rem 0 0.9rem; }
+.fund-tools { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+.fund-tools label { font-weight: 650; font-size: 0.9rem; }
+#fq { font: inherit; font-size: 0.95rem; padding: 0.35rem 0.6rem; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 14rem; max-width: 22rem; }
+#fq:focus { border-color: var(--accent); }
+.area-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 1rem; padding: 0; }
+.area-btns button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.fund-area { margin-bottom: 1.25rem; }
+.fund-area h3 { font: 700 1.08rem var(--serif); margin: 0 0 0.15rem; }
+.fund-area > p { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.92rem; }
+.concepts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 0.5rem 0.75rem; align-items: start; }
+details.concept { background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
+.concepts > li:has(> details[open]) { grid-column: 1 / -1; }
+.concept-body > * { max-width: 80ch; }
+details.concept > summary { cursor: pointer; padding: 0.55rem 0.8rem; display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; align-items: baseline; list-style-position: inside; }
+details.concept > summary .t { font-weight: 650; }
+details.concept > summary .lv { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+details.concept > summary .s1 { flex-basis: 100%; color: var(--muted); font-size: 0.9rem; }
+details.concept[open] > summary .s1 { display: none; }
+details.concept:target, details.concept.flash { box-shadow: 0 0 0 3px var(--focus); }
+.concept-body { padding: 0 0.9rem 0.8rem; border-top: 1px dashed var(--rule-strong); }
+.concept-body > p:first-child { margin-top: 0.6rem; }
+.concept-body h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0.8rem 0 0.3rem; }
+.concept-body ul.kp { margin: 0; padding-left: 1.2rem; }
+.concept-body ul.kp li { margin-bottom: 0.3rem; }
+.links-inline { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.92rem; }
+.sec-sub { font: 700 1.08rem var(--serif); margin: 1.5rem 0 0.2rem; }
+.courses { padding-left: 1.1rem; margin: 0.3rem 0 0; }
+.courses li { margin-bottom: 0.35rem; max-width: 75ch; }
+#fund-empty { color: var(--muted); }
+.fund-hint { margin: 0.25rem 0 0.5rem; font-size: 0.92rem; }
 /* Top topics (automatic, unreviewed) */
 #trends { padding-top: 1.25rem; padding-bottom: 0.25rem; }
 #trends[hidden] { display: none; }
@@ -190,6 +223,7 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
         <a href="#trends" id="nav-trends" hidden>Top topics</a>
         <a href="#start">Start here</a>
         <a href="#results">All strategies</a>
+        <a href="#fundamentals" id="nav-fund" hidden>Fundamentals</a>
         <a href="#about">About</a>
         <button type="button" class="theme-btn" id="theme" aria-label="Colour theme: system">Theme: system</button>
       </nav>
@@ -231,11 +265,29 @@ footer { color: var(--muted); font-size: 0.85rem; padding: 1rem 0 2rem; border-t
       <div class="results-head">
         <p id="count" role="status" aria-live="polite"></p>
       </div>
+      <p class="fund-hint" id="fund-hint" hidden></p>
       <ul class="active-chips" id="chips" aria-label="Active filters"></ul>
       <ul class="cards" id="cards"></ul>
       <div id="empty" class="empty" hidden></div>
     </section>
   </div>
+
+  <section id="fundamentals" aria-labelledby="fund-h" hidden>
+    <div class="wrap">
+      <h2 class="sec" id="fund-h"><span>AI fundamentals</span> <small id="fund-sub"></small></h2>
+      <p class="lead">How the technology works: core machine learning ideas, classic algorithms, neural networks and large language models. Each concept is paraphrased from MIT course material, Google's machine learning courses or vendor documentation, with links to the pages it came from.</p>
+      <div class="fund-tools">
+        <label for="fq">Find a concept</label>
+        <input id="fq" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. gradient, attention, overfitting">
+        <span id="fund-count" class="sm" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="area-btns" id="area-btns" aria-label="Filter concepts by area"></ul>
+      <div id="fund-list"></div>
+      <p id="fund-empty" hidden>No concepts match. Try a shorter word, or choose "All areas".</p>
+      <h3 class="sec-sub">Full courses</h3>
+      <ul class="courses" id="courses"></ul>
+    </div>
+  </section>
 
   <section id="about" aria-labelledby="about-h">
     <div class="wrap">
@@ -279,7 +331,7 @@ const DATA = /*__DATA__*/null;
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LEVEL_ORDER = ['beginner', 'intermediate', 'advanced'];
   const EV_ORDER = ['official', 'tested', 'community'];
-  const SRC_LABEL = { 'official-docs': 'Official docs', 'engineering-blog': 'Engineering blog', 'github': 'GitHub', 'x-post': 'X post', 'article': 'Article', 'paper': 'Paper' };
+  const SRC_LABEL = { 'official-docs': 'Official docs', 'engineering-blog': 'Engineering blog', 'github': 'GitHub', 'x-post': 'X post', 'article': 'Article', 'paper': 'Paper', 'course': 'Course' };
   const EV_LABEL = { official: 'Official', tested: 'Tested', community: 'Community' };
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const catOrder = META.category_order || [...new Set(S.map((s) => s.category))];
@@ -445,6 +497,7 @@ const DATA = /*__DATA__*/null;
     if (state.q) list = list.map((s, i) => [s, score(s), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
     $('#cards').innerHTML = list.map(card).join('');
     $('#count').textContent = list.length === S.length ? `Showing all ${S.length} strategies` : `Showing ${list.length} of ${S.length} strategies`;
+    updateFundHint();
     const empty = $('#empty');
     if (list.length) { empty.hidden = true; empty.innerHTML = ''; return; }
     const sug = suggestions();
@@ -595,6 +648,67 @@ const DATA = /*__DATA__*/null;
     $('#trend-method').textContent = T.method;
   }
 
+  // ---------- AI fundamentals ----------
+  const FD = DATA.fundamentals;
+  const fstate = { q: '', area: '' };
+  const conceptById = new Map();
+  function renderFundamentals() {
+    const F = FD.concepts;
+    const ftk = fstate.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = F.filter((c) => (!fstate.area || c.area === fstate.area) && ftk.every((t) => c._hay.includes(t)));
+    $('#fund-count').textContent = shown.length === F.length ? `${F.length} concepts` : `${shown.length} of ${F.length} concepts`;
+    $('#area-btns').innerHTML = [['', 'All areas'], ...FD.areas.map((a) => [a.name, a.name])].map(([v, label]) => `<li><button type="button" class="chip" data-area="${esc(v)}" aria-pressed="${fstate.area === v}">${esc(label)}</button></li>`).join('');
+    const srcLine = (x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><br><span class="sm">${esc(x.publisher)} · ${SRC_LABEL[x.type]}${x.updated ? ` · page updated ${fmtDate(x.updated)}` : ''} · accessed ${fmtDate(x.accessed)}</span></li>`;
+    const concept = (c) => `<li><details class="concept" id="c-${esc(c.id)}"><summary><span class="t">${esc(c.term)}</span><span class="lv">${esc(c.level)}</span><span class="s1">${esc(c.summary)}</span></summary>
+      <div class="concept-body"><p>${esc(c.summary)}</p>
+      <h4>Key points</h4><ul class="kp">${c.key_points.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>
+      ${c.in_practice ? `<h4>In practice</h4><p>${esc(c.in_practice)}</p>` : ''}
+      ${c.disagreement ? `<p class="disagree"><strong>Sources differ:</strong> ${esc(c.disagreement)}</p>` : ''}
+      ${c.related.length ? `<h4>Related playbook strategies</h4><ul class="links-inline">${c.related.map((r) => byId.get(r)).filter(Boolean).map((s) => `<li><a href="#s-${esc(s.id)}" data-open="${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul>` : ''}
+      ${c.see_also.length ? `<h4>See also</h4><ul class="links-inline">${c.see_also.map((r) => conceptById.get(r)).filter(Boolean).map((o) => `<li><a href="#c-${esc(o.id)}" data-concept="${esc(o.id)}">${esc(o.term)}</a></li>`).join('')}</ul>` : ''}
+      <h4>Sources</h4><ul class="sources">${c.sources.map(srcLine).join('')}</ul></div></details></li>`;
+    $('#fund-list').innerHTML = FD.areas.map((a) => {
+      const list = shown.filter((c) => c.area === a.name);
+      return list.length ? `<div class="fund-area"><h3>${esc(a.name)}</h3><p>${esc(a.intro)}</p><ul class="concepts">${list.map(concept).join('')}</ul></div>` : '';
+    }).join('');
+    $('#fund-empty').hidden = shown.length > 0;
+  }
+  function openConcept(id) {
+    const c = conceptById.get(id);
+    if (!c) return;
+    if ((fstate.area && fstate.area !== c.area) || fstate.q) { fstate.area = ''; fstate.q = ''; $('#fq').value = ''; renderFundamentals(); }
+    const el = document.getElementById('c-' + id);
+    el.open = true;
+    el.scrollIntoView({ block: 'start' });
+    el.querySelector('summary').focus({ preventScroll: true });
+    el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600);
+  }
+  function updateFundHint() {
+    const hint = $('#fund-hint');
+    if (!FD || !state.q) { hint.hidden = true; return; }
+    const tk = tokens();
+    const n = FD.concepts.filter((c) => tk.every((t) => c._hay.includes(t))).length;
+    hint.hidden = !n;
+    if (n) hint.innerHTML = `<button type="button" class="link-btn" id="fund-jump">${n} AI fundamentals ${n === 1 ? 'concept matches' : 'concepts match'} “${esc(state.q)}”</button>`;
+  }
+  if (FD && FD.concepts.length) {
+    for (const c of FD.concepts) { c._hay = [c.term, c.summary, ...c.key_points, c.area].join(' \n ').toLowerCase(); conceptById.set(c.id, c); }
+    const nCourses = new Set(FD.concepts.flatMap((c) => c.sources.map((x) => x.publisher.split(' (')[0])));
+    $('#fund-sub').textContent = `${FD.concepts.length} concepts from ${[...nCourses].join(', ')}`;
+    $('#courses').innerHTML = FD.courses.map((c) => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.title)}</a> <span class="sm">(${esc(c.publisher)})</span>. ${esc(c.note)}</li>`).join('');
+    $('#fundamentals').hidden = false;
+    $('#nav-fund').hidden = false;
+    renderFundamentals();
+    $('#fq').addEventListener('input', (e) => { fstate.q = e.target.value; renderFundamentals(); });
+    $('#area-btns').addEventListener('click', (e) => { const b = e.target.closest('button[data-area]'); if (!b) return; fstate.area = b.dataset.area; renderFundamentals(); $(`#area-btns button[data-area="${CSS.escape(fstate.area)}"]`).focus(); });
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-concept]');
+      if (a) { e.preventDefault(); history.replaceState(null, '', '#c-' + a.dataset.concept); openConcept(a.dataset.concept); return; }
+      if (e.target.closest('#fund-jump')) { fstate.q = state.q; fstate.area = ''; $('#fq').value = state.q; renderFundamentals(); $('#fundamentals').scrollIntoView({ block: 'start' }); $('#fq').focus({ preventScroll: true }); }
+    });
+    window.addEventListener('hashchange', () => { const m = location.hash.match(/^#c-(.+)$/); if (m) openConcept(decodeURIComponent(m[1])); });
+  }
+
   // ---------- About ----------
   $('#method').innerHTML = META.method.map((p) => `<p>${esc(p)}</p>`).join('');
   $('#gaps').innerHTML = META.known_gaps.map((g) => `<li>${esc(g)}</li>`).join('');
@@ -612,6 +726,8 @@ const DATA = /*__DATA__*/null;
   render();
   const m = location.hash.match(/^#s-(.+)$/);
   if (m) openStrategy(decodeURIComponent(m[1]), true);
+  const mc = location.hash.match(/^#c-(.+)$/);
+  if (mc && FD) openConcept(decodeURIComponent(mc[1]));
 })();
 </script>
 </body>

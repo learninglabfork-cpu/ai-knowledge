@@ -20,6 +20,7 @@ Useful URL forms:
 | `src/template.html` | Page markup, styles and script |
 | `data/strategies.json` | One object per strategy (schema below) |
 | `data/meta.json` | Last-updated date, Start-here picks with reasons, method text, known gaps, category order |
+| `data/fundamentals.json` | AI fundamentals: concept explainers (areas, concepts, full courses) |
 | `data/trends.json` | Top topics of the week, collected automatically (not reviewed) |
 | `scripts/build.mjs` | Embeds the JSON into the template and writes `index.html` |
 | `scripts/fetch-trends.mjs` | Collects top AI stories (Hacker News) and new AI repos (GitHub) into `data/trends.json` |
@@ -73,6 +74,21 @@ node scripts/validate.mjs --offline
 ```
 
 The first form also requests every source URL (behind an HTTPS proxy, prefix it with `NODE_USE_ENV_PROXY=1` on Node 22.21 or later so `fetch` uses the proxy). github.com file links that answer 403 are confirmed through the same path on raw.githubusercontent.com. 404/410/5xx and DNS failures count as dead links and fail the run; 401/403/429 are listed under "check manually" because many sites block automated requests. The offline form checks only the schema.
+
+## AI fundamentals
+
+`data/fundamentals.json` holds the concept explainers shown in the "AI fundamentals" section. Areas include machine learning basics, how models learn, classic algorithms, neural networks, large language models, and evaluation & fairness.
+
+Each concept has these fields:
+
+- `id`, `term`, `area` (one of `areas[].name`) and `level`
+- a `summary` of at most two sentences
+- 2–5 `key_points`
+- optional `in_practice` and `disagreement`
+- `related` (playbook strategy ids) and `see_also` (other concept ids)
+- `sources`, which use the same fields as strategy sources plus `updated`, the page's own last-updated date
+
+Sources are course pages such as MIT OpenCourseWare and Google's ML courses, or vendor documentation. The same source rules apply: open the page, paraphrase, and invent nothing. The validator checks the schema, ids and cross-links, and includes these URLs in the link check.
 
 ## Weekly refresh (GitHub Actions)
 

@@ -1,0 +1,1432 @@
+{
+  "note": "Concept explainers. Each entry paraphrases the cited course or documentation pages, which were opened and read on the accessed date.",
+  "areas": [
+    {
+      "name": "Machine learning basics",
+      "intro": "What machine learning is and the main ways a model can learn from data."
+    },
+    {
+      "name": "How models learn",
+      "intro": "The training loop: measure the error, nudge the parameters, and check the model still works on new data."
+    },
+    {
+      "name": "Classic algorithms",
+      "intro": "Well-studied methods that still power search, games and tabular prediction, and that explain ideas reused in modern AI."
+    },
+    {
+      "name": "Neural networks",
+      "intro": "Layers of simple units that learn nonlinear patterns, trained with backpropagation."
+    },
+    {
+      "name": "Large language models",
+      "intro": "How the models behind chat assistants are built, trained and run, and where they go wrong."
+    },
+    {
+      "name": "Evaluation & fairness",
+      "intro": "How to tell whether a model is any good, and where bias enters."
+    }
+  ],
+  "courses": [
+    {
+      "title": "6.034 Artificial Intelligence (Fall 2010)",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/",
+      "note": "Patrick Winston's lecture videos and transcripts: search, games, constraints, and classic learning methods.",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "6.036 Introduction to Machine Learning (Fall 2020)",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-036-introduction-to-machine-learning-fall-2020/",
+      "note": "Principles and algorithms of ML: representation, overfitting, generalization, supervised and reinforcement learning. Materials are on MIT's Open Learning Library.",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "6.S191 Introduction to Deep Learning",
+      "publisher": "MIT",
+      "url": "https://introtodeeplearning.com/",
+      "note": "A one-week deep learning bootcamp covering sequence models, computer vision, generative models and reinforcement learning. The 2027 edition runs 4–8 January 2027.",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Machine Learning Crash Course",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/crash-course",
+      "note": "Free modules from linear regression to LLMs, with interactive exercises.",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "machine-learning",
+      "term": "Machine learning",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "Machine learning trains software, called a model, to make predictions or generate content from data instead of following hand-written rules.",
+      "key_points": [
+        "A model is a mathematical relationship learned from data, which the system then uses to make predictions.",
+        "Google's example: instead of simulating the atmosphere with physics equations, give a model lots of weather data until it learns how weather patterns relate to rainfall.",
+        "Google groups ML systems as supervised, unsupervised, reinforcement learning, or generative AI. A system can belong to more than one."
+      ],
+      "see_also": [
+        "supervised-learning",
+        "unsupervised-learning",
+        "reinforcement-learning",
+        "generative-ai"
+      ],
+      "sources": [
+        {
+          "title": "Intro to Machine Learning: What is machine learning?",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-27",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 10: Introduction to Learning, Nearest Neighbors",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-10-introduction-to-learning-nearest-neighbors/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "supervised-learning",
+      "term": "Supervised learning",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "The model learns from examples that come with the correct answer (labels), then predicts the answer for new examples.",
+      "key_points": [
+        "Google compares it to a student studying old exams that include both questions and answers.",
+        "Regression predicts a number, such as millimetres of rain or a house price. Classification predicts a category, such as spam or not spam.",
+        "Training feeds labelled examples so the model learns how features relate to labels. It is then evaluated on data it has not seen, and finally used for inference on new, unlabelled data.",
+        "The size and diversity of the dataset strongly affect how well the model generalizes."
+      ],
+      "see_also": [
+        "linear-regression",
+        "logistic-regression",
+        "train-validation-test"
+      ],
+      "sources": [
+        {
+          "title": "Intro to Machine Learning: What is machine learning?",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-27",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Intro to Machine Learning: Supervised learning",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "unsupervised-learning",
+      "term": "Unsupervised learning and clustering",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "The model looks for structure in data that has no labels, most often by clustering similar examples into groups.",
+      "key_points": [
+        "Unlike classification, you do not define the categories in advance. The model finds groups, and it is up to you to decide what they mean.",
+        "Google's example: clustering weather data by temperature can reveal groups that correspond to seasons.",
+        "Clustering needs an explicit similarity measure. This gets harder to define as the number of features grows.",
+        "Uses include market segmentation and medical imaging. Replacing many features with a single cluster ID can also compress data or fill in missing values."
+      ],
+      "see_also": [
+        "k-means"
+      ],
+      "sources": [
+        {
+          "title": "Intro to Machine Learning: What is machine learning?",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-27",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Clustering: What is clustering?",
+          "url": "https://developers.google.com/machine-learning/clustering/overview",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "reinforcement-learning",
+      "term": "Reinforcement learning",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "The model learns by acting in an environment and receiving rewards or penalties, and it builds a policy that earns the most reward.",
+      "key_points": [
+        "A policy is the learned strategy for choosing actions.",
+        "Google gives robots learning to walk around a room and AlphaGo playing Go as examples.",
+        "RLHF applies the same idea to language models, with human rankings as the reward signal."
+      ],
+      "see_also": [
+        "rlhf"
+      ],
+      "sources": [
+        {
+          "title": "Intro to Machine Learning: What is machine learning?",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-27",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "generative-ai",
+      "term": "Generative AI",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "Generative models create new content, such as text, images, audio, video or code, from a user's input.",
+      "key_points": [
+        "Models are often described by input and output type, for example text-to-text, text-to-image, text-to-code, or image-and-text-to-image.",
+        "They learn patterns from existing data and produce new content that follows those patterns.",
+        "Chat assistants are text-to-text generative models built on large language models."
+      ],
+      "see_also": [
+        "large-language-model"
+      ],
+      "sources": [
+        {
+          "title": "Intro to Machine Learning: What is machine learning?",
+          "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-27",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "train-validation-test",
+      "term": "Training, validation and test sets",
+      "area": "Machine learning basics",
+      "level": "beginner",
+      "summary": "Split your data three ways: train on one part, tune on a second, and confirm on a third that you rarely touch.",
+      "key_points": [
+        "Testing on examples the model never trained on is stronger evidence than testing on the training data.",
+        "If you keep adjusting the model based on test results, it slowly fits the test set itself, like teaching to the test. The validation set takes that repeated use.",
+        "Validation and test sets wear out with repeated use. Google suggests collecting fresh data to refresh them.",
+        "Remove test and validation examples that duplicate training examples. A suspiciously low test loss often means duplicates leaked in.",
+        "Apply the same feature transformations to all three sets and to real-world data."
+      ],
+      "in_practice": "The same logic applies to prompt evals: keep a held-out set of tasks you do not tune against.",
+      "related": [
+        "start-evals-20-50-tasks",
+        "test-prompt-5-10-questions"
+      ],
+      "see_also": [
+        "overfitting"
+      ],
+      "sources": [
+        {
+          "title": "Datasets: Dividing the original dataset",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "disagreement": null
+    },
+    {
+      "id": "loss",
+      "term": "Loss",
+      "area": "How models learn",
+      "level": "beginner",
+      "summary": "Loss is a number that says how wrong a model's predictions are, and training tries to make it as small as possible.",
+      "key_points": [
+        "Loss measures the distance between predictions and actual labels. The sign is removed, by taking either the absolute value or the square.",
+        "Mean absolute error (MAE) averages absolute differences. Mean squared error (MSE) averages squared differences.",
+        "Squaring makes large errors count much more, so MSE punishes outliers more heavily than MAE.",
+        "MAE and RMSE use the same units as the prediction, which makes them easier for people to interpret."
+      ],
+      "see_also": [
+        "gradient-descent"
+      ],
+      "sources": [
+        {
+          "title": "Linear regression: Loss",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/loss",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-05",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "gradient-descent",
+      "term": "Gradient descent",
+      "area": "How models learn",
+      "level": "intermediate",
+      "summary": "Gradient descent finds good parameters by repeatedly measuring the loss and moving the parameters a small step in the direction that reduces it.",
+      "key_points": [
+        "The loop: calculate the loss, work out which direction lowers it (the slope, or gradient), move the weights and bias a small amount that way, and repeat.",
+        "Training starts from random weights near zero.",
+        "A model has converged when more iterations no longer reduce the loss noticeably. A loss curve plotted over iterations shows this.",
+        "For linear models the loss surface is convex, so gradient descent finds the global minimum."
+      ],
+      "see_also": [
+        "loss",
+        "hyperparameters",
+        "backpropagation"
+      ],
+      "sources": [
+        {
+          "title": "Linear regression: Gradient descent",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-02-03",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "hyperparameters",
+      "term": "Hyperparameters: learning rate, batch size, epochs",
+      "area": "How models learn",
+      "level": "intermediate",
+      "summary": "Hyperparameters are settings you choose that control training. Parameters, such as weights and bias, are what the model learns.",
+      "key_points": [
+        "Learning rate sets the step size. Too low and training takes a very long time to converge. Too high and the loss bounces around or grows, so it never converges.",
+        "The step taken is the gradient times the learning rate. Google's example: a gradient of 2.5 with a learning rate of 0.01 changes the parameter by 0.025.",
+        "Batch size is how many examples the model processes before each parameter update. An epoch is one full pass over the training data."
+      ],
+      "see_also": [
+        "gradient-descent"
+      ],
+      "sources": [
+        {
+          "title": "Linear regression: Hyperparameters",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "overfitting",
+      "term": "Overfitting and generalization",
+      "area": "How models learn",
+      "level": "beginner",
+      "summary": "An overfit model memorizes its training data so closely that it fails on new data. The goal is a model that generalizes.",
+      "key_points": [
+        "Google's analogy: an overfit model is like an invention that works in the lab but is worthless in the real world.",
+        "An underfit model does badly even on the training data.",
+        "The tell-tale pattern is excellent predictions on the training set but poor predictions on new examples from the test set.",
+        "Google stresses that overfitting is a common, practical problem."
+      ],
+      "see_also": [
+        "regularization",
+        "train-validation-test"
+      ],
+      "sources": [
+        {
+          "title": "Overfitting",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "regularization",
+      "term": "Regularization",
+      "area": "How models learn",
+      "level": "intermediate",
+      "summary": "Regularization reduces overfitting by penalizing model complexity, for example large weights, or by stopping training early.",
+      "key_points": [
+        "L2 regularization adds the sum of squared weights to the loss, so a few large weights dominate the penalty.",
+        "It pushes weights toward zero but never exactly to zero, so every feature still contributes.",
+        "The regularization rate (lambda) sets the strength. Higher values give simpler models. Lower values raise the risk of overfitting.",
+        "Early stopping, which ends training before full convergence, is another form of regularization.",
+        "In neural networks, dropout randomly switches off units during training to the same end."
+      ],
+      "see_also": [
+        "overfitting",
+        "backpropagation"
+      ],
+      "sources": [
+        {
+          "title": "Overfitting: L2 regularization",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/regularization",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-04-09",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Neural networks: Training using backpropagation",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-15",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "linear-regression",
+      "term": "Linear regression",
+      "area": "Classic algorithms",
+      "level": "beginner",
+      "summary": "Linear regression predicts a number as a weighted sum of input features plus a bias: y' = b + w1x1 + w2x2 + ...",
+      "key_points": [
+        "Google's example predicts a car's fuel efficiency from its weight, with the learned model y' = 34 - 4.6x (x is weight in thousands of pounds).",
+        "Training adjusts the bias and weights to minimize the difference between predicted and actual values.",
+        "Each extra feature gets its own weight."
+      ],
+      "see_also": [
+        "loss",
+        "gradient-descent",
+        "logistic-regression"
+      ],
+      "sources": [
+        {
+          "title": "Linear regression",
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-09",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "logistic-regression",
+      "term": "Logistic regression and the sigmoid",
+      "area": "Classic algorithms",
+      "level": "beginner",
+      "summary": "Logistic regression predicts a probability between 0 and 1 by passing a linear model's output through the S-shaped sigmoid function.",
+      "key_points": [
+        "The sigmoid, 1 / (1 + e^-x), approaches but never reaches 0 or 1.",
+        "The probability can be used as is (an output of 0.932 means a 93.2% chance the email is spam), or turned into a yes/no answer with a threshold.",
+        "The input to the sigmoid is called the log-odds."
+      ],
+      "see_also": [
+        "classification-metrics",
+        "activation-functions"
+      ],
+      "sources": [
+        {
+          "title": "Logistic regression: Calculating a probability with the sigmoid function",
+          "url": "https://developers.google.com/machine-learning/crash-course/logistic-regression/sigmoid-function",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-11-06",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "nearest-neighbors",
+      "term": "Nearest neighbors",
+      "area": "Classic algorithms",
+      "level": "beginner",
+      "summary": "To classify something new, find the most similar known examples and use their label.",
+      "key_points": [
+        "Describe each object as a vector of features, measure the distance to known examples, and pick the closest match.",
+        "The boundaries between regions of the feature space form decision boundaries.",
+        "In MIT 6.034, Patrick Winston says it is the first thing to try on a learning problem, because it is the simplest."
+      ],
+      "see_also": [
+        "supervised-learning",
+        "embeddings"
+      ],
+      "sources": [
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 10: Introduction to Learning, Nearest Neighbors",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-10-introduction-to-learning-nearest-neighbors/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "decision-trees",
+      "term": "Decision trees",
+      "area": "Classic algorithms",
+      "level": "beginner",
+      "summary": "A decision tree routes each example through a hierarchy of yes/no conditions to a leaf, and the leaf's value is the prediction.",
+      "key_points": [
+        "Each non-leaf node holds a condition (also called a split or test). Each leaf holds a prediction.",
+        "Trees work for classification (a category) and regression (a number).",
+        "MIT 6.034 builds identification trees by choosing tests that split the data into the most uniform subsets, measured by disorder."
+      ],
+      "see_also": [
+        "ensembles-random-forests",
+        "boosting"
+      ],
+      "sources": [
+        {
+          "title": "Decision Forests: Decision trees",
+          "url": "https://developers.google.com/machine-learning/decision-forests/decision-trees",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 11: Learning: Identification Trees, Disorder",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-11-learning-identification-trees-disorder/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "ensembles-random-forests",
+      "term": "Ensembles and random forests",
+      "area": "Classic algorithms",
+      "level": "intermediate",
+      "summary": "An ensemble combines many models' predictions. A random forest is an ensemble of decision trees, each trained with deliberate randomness.",
+      "key_points": [
+        "Google's 'wisdom of the crowd' example: in 1906, the median of 787 guesses of an ox's weight was off by 0.7%, while individual guesses were off by 3.1% (median).",
+        "Ensembles work when the models are reasonably accurate and different from each other. Ten copies of the same model are no better than one.",
+        "Bagging trains each tree on a random sample of the training examples, drawn with replacement.",
+        "The cost is more training and inference time."
+      ],
+      "see_also": [
+        "decision-trees",
+        "boosting"
+      ],
+      "sources": [
+        {
+          "title": "Decision Forests: Intro to decision forests",
+          "url": "https://developers.google.com/machine-learning/decision-forests/intro-to-decision-forests",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Decision Forests: Random forests",
+          "url": "https://developers.google.com/machine-learning/decision-forests/random-forests",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "boosting",
+      "term": "Boosting and gradient boosted trees",
+      "area": "Classic algorithms",
+      "level": "advanced",
+      "summary": "Boosting builds one strong model from many weak ones, each only a little better than chance, by adding them one at a time to fix the current errors.",
+      "key_points": [
+        "MIT 6.034 presents boosting as weighted voting by weak classifiers, with weights chosen from the data.",
+        "In gradient boosting, each new weak model, usually a small decision tree, is trained to predict the current strong model's error and is then added to correct it.",
+        "Shrinkage scales down each tree's contribution, like a learning rate, to slow learning and limit overfitting.",
+        "Training stops after a set number of steps, or when validation data shows the model starting to overfit."
+      ],
+      "see_also": [
+        "decision-trees",
+        "ensembles-random-forests"
+      ],
+      "sources": [
+        {
+          "title": "Decision Forests: Gradient boosted decision trees",
+          "url": "https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 17: Learning: Boosting",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-17-learning-boosting/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "support-vector-machines",
+      "term": "Support vector machines",
+      "area": "Classic algorithms",
+      "level": "advanced",
+      "summary": "A support vector machine separates two classes with the boundary that leaves the widest possible gap (\"street\") between them.",
+      "key_points": [
+        "Winston calls it the 'widest street' approach. The boundary sits in the middle of the widest gap between positive and negative examples.",
+        "The width is maximized under constraints using Lagrange multipliers.",
+        "When the classes cannot be separated by a straight line, a kernel function maps the data into a space where they can."
+      ],
+      "see_also": [
+        "logistic-regression"
+      ],
+      "sources": [
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 16: Learning: Support Vector Machines",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-16-learning-support-vector-machines/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "k-means",
+      "term": "k-means clustering",
+      "area": "Classic algorithms",
+      "level": "intermediate",
+      "summary": "k-means groups data into k clusters by repeatedly assigning each point to its nearest centroid and then moving each centroid to the centre of its points.",
+      "key_points": [
+        "It scales as O(nk), which is why Google's course prefers it to hierarchical methods that look at every pair of points.",
+        "Random starting positions mean different runs can give different clusters. Run it several times and keep the best result.",
+        "It assumes roughly circular clusters, so outliers and density-based shapes can mislead it."
+      ],
+      "see_also": [
+        "unsupervised-learning"
+      ],
+      "sources": [
+        {
+          "title": "Clustering: What is k-means?",
+          "url": "https://developers.google.com/machine-learning/clustering/kmeans/overview",
+          "publisher": "Google for Developers",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "search-algorithms",
+      "term": "Search: depth-first, breadth-first, hill climbing",
+      "area": "Classic algorithms",
+      "level": "beginner",
+      "summary": "Many AI problems become finding a path through a graph of states. Basic search strategies differ in which path they extend next.",
+      "key_points": [
+        "Depth-first search follows one path as deep as possible before backing up. Breadth-first search builds the tree level by level.",
+        "Keeping a list of nodes already extended avoids repeating work.",
+        "Hill climbing always moves to the neighbour that looks closest to the goal. Beam search keeps only a fixed number of the best paths at each level.",
+        "These methods find a path, not necessarily the best one."
+      ],
+      "see_also": [
+        "a-star-search"
+      ],
+      "sources": [
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 4: Search: Depth-First, Hill Climbing, Beam",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-4-search-depth-first-hill-climbing-beam/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "a-star-search",
+      "term": "Optimal search and A*",
+      "area": "Classic algorithms",
+      "level": "intermediate",
+      "summary": "A* finds the shortest path by combining branch and bound with an extended list and an admissible heuristic, a lower-bound estimate of the remaining distance.",
+      "key_points": [
+        "Branch and bound always extends the shortest path found so far.",
+        "A heuristic is admissible if it never overestimates the remaining distance. Winston's example uses straight-line (airline) distance on a map.",
+        "In his demos, either the extended list or the heuristic alone can cut the work a lot, and using both together is A*.",
+        "On some graphs the heuristic must also be consistent to guarantee the optimal path."
+      ],
+      "see_also": [
+        "search-algorithms",
+        "minimax"
+      ],
+      "sources": [
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 5: Search: Optimal, Branch and Bound, A*",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-5-search-optimal-branch-and-bound-a/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "minimax",
+      "term": "Game search: minimax and alpha-beta",
+      "area": "Classic algorithms",
+      "level": "intermediate",
+      "summary": "Minimax picks a move in a two-player game by assuming you maximize the score and your opponent minimizes it, backing values up the game tree.",
+      "key_points": [
+        "Look ahead to a fixed depth, score those positions with a static evaluation, and back the scores up level by level.",
+        "Alpha-beta pruning skips branches that cannot change the decision, cutting off large parts of the tree.",
+        "Progressive deepening searches one level deeper at a time, so a move is always ready when time runs out."
+      ],
+      "see_also": [
+        "a-star-search",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 6: Search: Games, Minimax, and Alpha-Beta",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-6-search-games-minimax-and-alpha-beta/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "neural-networks",
+      "term": "Neural networks",
+      "area": "Neural networks",
+      "level": "intermediate",
+      "summary": "A neural network stacks layers of nodes. Each node computes a weighted sum of the previous layer and passes it through a nonlinear activation function.",
+      "key_points": [
+        "Neural networks learn nonlinear patterns automatically, so you do not have to hand-craft feature combinations.",
+        "The parts are input nodes, hidden layers and an output layer, connected by weights and biases.",
+        "Without activation functions, extra layers add nothing, because a linear operation applied to a linear operation is still linear.",
+        "MIT 6.034 lectures 12A and 12B introduce neural nets, deep nets and backpropagation."
+      ],
+      "see_also": [
+        "activation-functions",
+        "backpropagation",
+        "embeddings"
+      ],
+      "sources": [
+        {
+          "title": "Neural networks: Nodes and hidden layers",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Neural networks: Activation functions",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 12A: Neural Nets",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-12a-neural-nets/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "activation-functions",
+      "term": "Activation functions (ReLU, sigmoid, tanh)",
+      "area": "Neural networks",
+      "level": "intermediate",
+      "summary": "An activation function is a nonlinear transform applied to each node's output, which lets stacked layers model complex relationships.",
+      "key_points": [
+        "Sigmoid outputs values between 0 and 1. Tanh outputs values between -1 and 1.",
+        "ReLU returns 0 for negative inputs and the input itself otherwise: max(0, x).",
+        "Google recommends starting with ReLU, which is cheaper to compute and less prone to vanishing gradients than smooth functions."
+      ],
+      "see_also": [
+        "neural-networks",
+        "logistic-regression"
+      ],
+      "sources": [
+        {
+          "title": "Neural networks: Activation functions",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "backpropagation",
+      "term": "Backpropagation",
+      "area": "Neural networks",
+      "level": "advanced",
+      "summary": "Backpropagation is the standard training algorithm for neural networks. It computes the gradient for every weight in a multi-layer network, so gradient descent can work.",
+      "key_points": [
+        "Libraries such as Keras do it automatically, so you rarely compute it by hand.",
+        "Vanishing gradients: in deep networks, gradients for the lower layers can shrink toward zero, so those layers barely train. ReLU helps.",
+        "Exploding gradients: very large weights can make gradients blow up. Batch normalization or a lower learning rate helps.",
+        "A ReLU unit can get stuck outputting 0 (a 'dead' ReLU). Lowering the learning rate or using a variant like LeakyReLU helps."
+      ],
+      "see_also": [
+        "gradient-descent",
+        "neural-networks",
+        "regularization"
+      ],
+      "sources": [
+        {
+          "title": "Neural networks: Training using backpropagation",
+          "url": "https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-15",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "6.034 Artificial Intelligence (Fall 2010), Lecture 12A: Neural Nets",
+          "url": "https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/resources/lecture-12a-neural-nets/",
+          "publisher": "MIT OpenCourseWare (Prof. Patrick H. Winston)",
+          "type": "course",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "embeddings",
+      "term": "Embeddings",
+      "area": "Neural networks",
+      "level": "intermediate",
+      "summary": "An embedding represents an item, such as a word, product or document, as a dense vector, where similar items sit close together.",
+      "key_points": [
+        "Embeddings replace huge, sparse one-hot vectors, which need many weights and capture no similarity between items.",
+        "Distance in embedding space reflects similarity. Google's example: a hot dog sits closer to shawarma than to salad.",
+        "Embeddings can come from dimensionality reduction such as PCA, or be learned as a hidden layer of a network trained for the task.",
+        "Static word embeddings like word2vec give one vector per word for all its meanings. Contextual embeddings give different vectors depending on context."
+      ],
+      "see_also": [
+        "nearest-neighbors"
+      ],
+      "sources": [
+        {
+          "title": "Embeddings",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Embeddings: Embedding space and static embeddings",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-08-25",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Embeddings: Obtaining embeddings",
+          "url": "https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-02-17",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "tokens",
+      "term": "Tokens",
+      "area": "Large language models",
+      "level": "beginner",
+      "summary": "Language models read and write text as tokens, which can be words, pieces of words, characters or bytes, rather than as whole words.",
+      "key_points": [
+        "Most modern models tokenize by subwords. Google's example splits 'unwatched' into un + watch + ed.",
+        "Anthropic notes that how many characters a token covers depends on the model and the language. Its newer tokenizer (Claude 4.7 and later) produces about 30% more tokens for the same text.",
+        "Token counts vary by model, so Anthropic advises using token counting with the model you plan to use to get exact numbers."
+      ],
+      "related": [
+        "set-generous-max-tokens-ask",
+        "cache-stable-prompt-prefix-put"
+      ],
+      "see_also": [
+        "context-window",
+        "large-language-model"
+      ],
+      "sources": [
+        {
+          "title": "Introduction to large language models",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-09",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "large-language-model",
+      "term": "Language models and LLMs",
+      "area": "Large language models",
+      "level": "beginner",
+      "summary": "A language model estimates how likely a token or sequence is to come next. Large language models (LLMs) do this with far more parameters and context than earlier methods.",
+      "key_points": [
+        "Earlier approaches, such as N-grams and recurrent networks, saw limited context. LLMs look at the whole context at once.",
+        "Google describes LLMs as autocomplete that can predict thousands of tokens. A user's question is the given text, and the answer is the masked part to predict.",
+        "Research Google cites finds that Transformers with more parameters consistently outperform smaller ones, which is why LLMs have hundreds of billions of parameters or more.",
+        "Benefits include clear text for many audiences. Google notes that researchers disagree on whether LLMs handle tasks they were not explicitly trained on."
+      ],
+      "see_also": [
+        "transformers-attention",
+        "pretraining",
+        "tokens"
+      ],
+      "sources": [
+        {
+          "title": "Introduction to large language models",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-09",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "transformers-attention",
+      "term": "Transformers and self-attention",
+      "area": "Large language models",
+      "level": "intermediate",
+      "summary": "The Transformer is the main architecture behind LLMs. Its core idea, self-attention, lets each token weigh how much every other token in the input matters to it.",
+      "key_points": [
+        "Full Transformers have an encoder, which turns input into a representation, and a decoder, which generates output. Encoder-only and decoder-only versions also exist.",
+        "Google's example: in 'The animal didn't cross the street because it was too tired', attention links 'it' to 'animal'. Change 'tired' to 'wide' and it should link to 'street'.",
+        "Encoders use bidirectional attention. Decoders, which generate one token at a time, use unidirectional attention.",
+        "Each layer has several attention heads, and models stack many layers. Because every token attends to every other token, cost grows with the square of the context length."
+      ],
+      "see_also": [
+        "large-language-model",
+        "context-window"
+      ],
+      "sources": [
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "pretraining",
+      "term": "Pretraining",
+      "area": "Large language models",
+      "level": "intermediate",
+      "summary": "Pretraining is the first, largest training stage. The model learns from huge amounts of unlabelled text by predicting tokens that are hidden or come next.",
+      "key_points": [
+        "Through enormous numbers of such predictions, the model learns grammar, words and idioms, and higher-order patterns in the data.",
+        "A pretrained (foundation or base) model is not inherently good at following instructions. Instruction tuning, fine-tuning and RLHF are later steps that make it useful.",
+        "Google lists the costs: an enormous training set, months of compute, lots of electricity, and hard parallelism problems."
+      ],
+      "disagreement": "Google's course describes training on masked predictions, where hidden tokens are filled in. Anthropic describes its autoregressive models as pretrained to predict the next word from the previous text. These are different training set-ups, and the sources do not say which models use which.",
+      "see_also": [
+        "fine-tuning-distillation",
+        "rlhf"
+      ],
+      "sources": [
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null
+    },
+    {
+      "id": "fine-tuning-distillation",
+      "term": "Fine-tuning, distillation and prompting",
+      "area": "Large language models",
+      "level": "intermediate",
+      "summary": "Fine-tuning trains a foundation model further on task-specific examples, and distillation then makes a smaller copy. Prompting steers the model without changing it at all.",
+      "key_points": [
+        "Fine-tuning sometimes needs only a few hundred to a few thousand examples, but standard fine-tuning updates every parameter, which is expensive. Parameter-efficient tuning adjusts only a subset.",
+        "Distillation produces a smaller, cheaper model that gives up some quality.",
+        "Prompt engineering, including giving examples in the prompt, changes the output without changing any parameters.",
+        "Anthropic notes that the Claude API does not currently offer fine-tuning."
+      ],
+      "in_practice": "For most users, prompting is the practical lever. The playbook's prompt-writing strategies are about this.",
+      "related": [
+        "show-3-5-varied-consistently",
+        "write-prompt-as-handoff-new"
+      ],
+      "see_also": [
+        "pretraining",
+        "rlhf"
+      ],
+      "sources": [
+        {
+          "title": "LLMs: Fine-tuning, distillation, and prompt engineering",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/tuning",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "disagreement": null
+    },
+    {
+      "id": "rlhf",
+      "term": "RLHF (reinforcement learning from human feedback)",
+      "area": "Large language models",
+      "level": "intermediate",
+      "summary": "RLHF trains a pretrained model toward outputs people prefer. Humans rank example responses, and reinforcement learning rewards outputs like the higher-ranked ones.",
+      "key_points": [
+        "It is used to help models follow instructions and behave like helpful assistants.",
+        "Anthropic says Claude was trained with RLHF, and links its research paper from the glossary.",
+        "It is an application of reinforcement learning, with human preference rankings as the reward."
+      ],
+      "see_also": [
+        "reinforcement-learning",
+        "pretraining"
+      ],
+      "sources": [
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "context-window",
+      "term": "Context window",
+      "area": "Large language models",
+      "level": "beginner",
+      "summary": "The context window is how much text, measured in tokens, a model can take into account at once. It acts as the model's working memory.",
+      "key_points": [
+        "It is different from the large body of text the model was trained on: it is the text the model can look back on and reference while it generates.",
+        "A larger window handles longer prompts and conversations. A smaller one can limit coherence over long exchanges.",
+        "Self-attention cost grows with context length, so long contexts cost more to process."
+      ],
+      "in_practice": "Managing what goes into the window is a skill of its own. See the playbook's Context management strategies.",
+      "related": [
+        "start-fresh-session-each-new",
+        "place-long-documents-first-question",
+        "compact-long-agent-sessions-at"
+      ],
+      "see_also": [
+        "tokens",
+        "transformers-attention",
+        "rag"
+      ],
+      "sources": [
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "disagreement": null
+    },
+    {
+      "id": "temperature",
+      "term": "Temperature and sampling",
+      "area": "Large language models",
+      "level": "beginner",
+      "summary": "A model produces a probability for each possible next token. Temperature controls how adventurous the choice among them is.",
+      "key_points": [
+        "Higher temperature gives more varied, creative output. Lower temperature sticks to the most probable wording.",
+        "Google shows the model assigning probabilities to candidate continuations, for example 3.1% and 2.9% for two phrasings.",
+        "Anthropic warns that even at temperature 0, output is not fully deterministic, and identical inputs can give different results."
+      ],
+      "see_also": [
+        "large-language-model"
+      ],
+      "sources": [
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "rag",
+      "term": "Retrieval-augmented generation (RAG)",
+      "area": "Large language models",
+      "level": "intermediate",
+      "summary": "RAG fetches relevant documents when a question is asked and puts them in the context window, so the model can ground its answer in evidence.",
+      "key_points": [
+        "It improves accuracy and relevance without retraining the model.",
+        "The application usually does the retrieval, but the model can do it itself through tool use."
+      ],
+      "related": [
+        "add-document-context-each-chunk",
+        "ask-relevant-quotes-answer",
+        "treat-retrieved-content-as-data"
+      ],
+      "see_also": [
+        "context-window",
+        "hallucination"
+      ],
+      "sources": [
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "in_practice": null,
+      "disagreement": null
+    },
+    {
+      "id": "hallucination",
+      "term": "Hallucination and other LLM limits",
+      "area": "Large language models",
+      "level": "beginner",
+      "summary": "LLMs hallucinate: their output often contains mistakes stated confidently. Like all ML models, they can also reflect bias.",
+      "key_points": [
+        "Google lists three inference problems: hallucination, heavy use of compute and electricity, and bias.",
+        "Google says LLMs trained on many maths word problems can look like they reason while essentially autocompleting the prompt.",
+        "Anthropic's HHH framework (helpful, honest, harmless) describes an honest AI as one that does not hallucinate and admits uncertainty."
+      ],
+      "in_practice": "Grounding answers in quotes, allowing 'I don't know', and checking outputs are the playbook's main defences.",
+      "related": [
+        "allow-i-don-t-know",
+        "ask-relevant-quotes-answer",
+        "set-evidence-citation-retrieval-rules"
+      ],
+      "see_also": [
+        "rag",
+        "bias-in-data"
+      ],
+      "sources": [
+        {
+          "title": "LLMs: What's a large language model?",
+          "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-02",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Glossary",
+          "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+          "publisher": "Anthropic",
+          "type": "official-docs",
+          "published": null,
+          "updated": null,
+          "accessed": "2026-12-20"
+        }
+      ],
+      "disagreement": null
+    },
+    {
+      "id": "classification-metrics",
+      "term": "Accuracy, precision and recall",
+      "area": "Evaluation & fairness",
+      "level": "intermediate",
+      "summary": "Accuracy counts all correct predictions, precision asks how many flagged items were right, and recall asks how many real positives were caught.",
+      "key_points": [
+        "Accuracy = (TP + TN) / all. It is misleading on imbalanced data: if only 1% of cases are positive, a model that always says 'negative' scores 99% and is useless.",
+        "Recall (true positive rate) = TP / (TP + FN). Prioritize it when missing a positive is costly, as in disease screening.",
+        "Precision = TP / (TP + FP). Prioritize it when positive predictions must be right.",
+        "Moving the classification threshold trades one against the other. F1, the harmonic mean of precision and recall, balances them."
+      ],
+      "in_practice": "The same trade-off applies when grading AI outputs: decide which kind of error costs more before picking a metric.",
+      "related": [
+        "grade-outcome-exact-path",
+        "calibrate-llm-judges-rubrics-unknown"
+      ],
+      "see_also": [
+        "logistic-regression",
+        "train-validation-test"
+      ],
+      "sources": [
+        {
+          "title": "Classification: Accuracy, recall, precision, and related metrics",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-12",
+          "accessed": "2026-12-20"
+        },
+        {
+          "title": "Classification: Thresholds and the confusion matrix",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/thresholding",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2026-01-12",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "disagreement": null
+    },
+    {
+      "id": "bias-in-data",
+      "term": "Bias in data and models",
+      "area": "Evaluation & fairness",
+      "level": "beginner",
+      "summary": "Models learn from data that people select and label, so human biases in that data show up in the predictions.",
+      "key_points": [
+        "Historical bias: the data reflects past inequities. Google's example is a 1960s housing dataset shaped by discriminatory lending.",
+        "Reporting bias: how often things appear in the data does not match how often they happen in reality, partly because people record what is unusual and skip the ordinary.",
+        "Automation bias: people tend to trust automated results over human ones, whatever the actual error rates. In Google's example, a defect model was 15% worse on precision and recall than human inspectors.",
+        "Google's list also covers selection, group attribution and implicit bias, and notes it is far from complete."
+      ],
+      "see_also": [
+        "hallucination",
+        "classification-metrics"
+      ],
+      "sources": [
+        {
+          "title": "Fairness: Types of bias",
+          "url": "https://developers.google.com/machine-learning/crash-course/fairness/types-of-bias",
+          "publisher": "Google for Developers (Machine Learning Crash Course)",
+          "type": "course",
+          "published": null,
+          "updated": "2025-12-03",
+          "accessed": "2026-12-20"
+        }
+      ],
+      "related": [],
+      "in_practice": null,
+      "disagreement": null
+    }
+  ]
+}

@@ -21,7 +21,7 @@ const warn = (id, msg) => warnings.push(`${id}: ${msg}`);
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const EVIDENCE = ['official', 'tested', 'community'];
-const SOURCE_TYPES = ['official-docs', 'engineering-blog', 'github', 'x-post', 'article', 'paper'];
+const SOURCE_TYPES = ['official-docs', 'engineering-blog', 'github', 'x-post', 'article', 'paper', 'course'];
 const ORIGINS = ['original', 'adapted'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NOT_VERBS = new Set(['the', 'a', 'an', 'how', 'why', 'what', 'when', 'your', 'this', 'that', 'on', 'for', 'with', 'to']);
@@ -108,6 +108,41 @@ if (existsSync(trendsPath)) {
   }
 }
 
+// fundamentals.json (optional): concept explainers, e.g. machine learning basics
+const fundPath = join(root, 'data/fundamentals.json');
+const fundamentals = existsSync(fundPath) ? JSON.parse(readFileSync(fundPath, 'utf8')) : null;
+if (fundamentals) {
+  const F = fundamentals.concepts;
+  if (!Array.isArray(fundamentals.areas) || !fundamentals.areas.every((a) => isStr(a.name) && isStr(a.intro))) err('fundamentals', 'areas must be [{name, intro}]');
+  const areaNames = new Set((fundamentals.areas || []).map((a) => a.name));
+  const fids = new Set();
+  if (!Array.isArray(F) || !F.length) err('fundamentals', 'concepts must be a non-empty array');
+  else for (const c of F) {
+    const id = c.id || '(no id)';
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id ?? '')) err(id, 'concept id must be kebab-case');
+    if (fids.has(c.id) || ids.has(c.id)) err(id, 'duplicate id (concept ids must not repeat or match a strategy id)');
+    fids.add(c.id);
+    if (!isStr(c.term)) err(id, 'missing term');
+    if (!areaNames.has(c.area)) err(id, `area must be one of the listed areas: ${c.area}`);
+    if (!LEVELS.includes(c.level)) err(id, `level must be ${LEVELS.join('/')}`);
+    if (!isStr(c.summary)) err(id, 'missing summary');
+    else if ((c.summary.match(/[.!?](\s|$)/g) || []).length > 2) warn(id, 'summary is longer than 2 sentences');
+    if (!Array.isArray(c.key_points) || c.key_points.length < 2 || c.key_points.length > 5 || !c.key_points.every(isStr)) err(id, 'key_points must have 2-5 items');
+    if (c.in_practice !== null && c.in_practice !== undefined && !isStr(c.in_practice)) err(id, 'in_practice must be a string or null');
+    if (!Array.isArray(c.related ?? [])) err(id, 'related must be an array');
+    for (const r of c.related ?? []) if (!ids.has(r)) err(id, `related strategy not found: ${r}`);
+    if (!Array.isArray(c.sources) || !c.sources.length) err(id, 'needs at least one source');
+    else for (const src of c.sources) {
+      if (!isStr(src.title) || !isStr(src.publisher)) err(id, `source needs title and publisher: ${src.url}`);
+      if (!isStr(src.url) || !/^https:\/\//.test(src.url)) err(id, `source url must be https: ${src.url}`);
+      if (!SOURCE_TYPES.includes(src.type)) err(id, `source type must be one of ${SOURCE_TYPES.join('/')}: ${src.url}`);
+      if (!(src.published === null || DATE.test(src.published))) err(id, `published must be YYYY-MM-DD or null: ${src.url}`);
+      if (!DATE.test(src.accessed ?? '')) err(id, `accessed must be YYYY-MM-DD: ${src.url}`);
+    }
+  }
+  for (const c of F || []) for (const r of c.see_also ?? []) if (!fids.has(r)) err(c.id, `see_also concept not found: ${r}`);
+}
+
 // meta.json
 if (!DATE.test(meta.last_updated ?? '')) err('meta', 'last_updated must be YYYY-MM-DD');
 if (!Array.isArray(meta.start_here) || meta.start_here.length !== 7) err('meta', 'start_here must list exactly 7 entries');
@@ -142,8 +177,9 @@ async function check(url) {
 }
 
 if (!offline) {
-  const all = [...new Set(strategies.flatMap((s) => (s.sources || []).map((x) => x.url)))];
-  const usedBy = (u) => strategies.filter((s) => s.sources?.some((x) => x.url === u)).map((s) => s.id).join(', ');
+  const entries = [...strategies, ...(fundamentals?.concepts || [])];
+  const all = [...new Set(entries.flatMap((s) => (s.sources || []).map((x) => x.url)))];
+  const usedBy = (u) => entries.filter((s) => s.sources?.some((x) => x.url === u)).map((s) => s.id).join(', ');
   let next = 0;
   async function worker() {
     while (next < all.length) {
@@ -171,5 +207,5 @@ sec('Schema errors', errors);
 sec('Warnings', warnings);
 sec('Dead or unreachable links', dead);
 sec('Check manually (blocked automated access: 401/403/429)', manual);
-console.log(`\n${strategies.length} strategies, ${categories.size} categories. ${errors.length} errors, ${dead.length} dead links, ${manual.length} to check manually, ${warnings.length} warnings.`);
+console.log(`\n${strategies.length} strategies, ${categories.size} categories${fundamentals ? `, ${fundamentals.concepts.length} fundamentals` : ""}. ${errors.length} errors, ${dead.length} dead links, ${manual.length} to check manually, ${warnings.length} warnings.`);
 process.exit(errors.length || dead.length ? 1 : 0);

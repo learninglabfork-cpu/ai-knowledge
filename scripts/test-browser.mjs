@@ -109,6 +109,37 @@ await page.locator('#start-list a').first().click();
 const sid = meta.start_here[0].id;
 ok(await page.locator(`#s-${sid} .detail`).isVisible(), 'Start here link expands target strategy');
 
+// AI fundamentals (only when data/fundamentals.json exists)
+let fund = null;
+try { fund = JSON.parse(readFileSync(join(root, 'data/fundamentals.json'), 'utf8')); } catch {}
+if (fund) {
+  await page.goto(pageUrl);
+  const nC = () => page.locator('#fund-list details.concept').count();
+  ok((await nC()) === fund.concepts.length, `Fundamentals renders all ${fund.concepts.length} concepts`);
+  const area = fund.areas[2].name;
+  await page.locator(`#area-btns button[data-area="${area}"]`).click();
+  const inArea = fund.concepts.filter((c) => c.area === area).length;
+  ok((await nC()) === inArea && (await page.locator(`#area-btns button[data-area="${area}"]`).getAttribute('aria-pressed')) === 'true', `area filter "${area}" shows ${inArea} concepts`);
+  await page.locator('#area-btns button[data-area=""]').click();
+  await page.fill('#fq', 'gradient');
+  const ng = await nC();
+  ok(ng > 0 && ng < fund.concepts.length, `concept search "gradient" narrows to ${ng}`);
+  await page.fill('#fq', '');
+  await page.fill('#q', 'attention');
+  await page.waitForTimeout(200);
+  ok(await page.locator('#fund-jump').isVisible(), 'main search offers matching fundamentals');
+  await page.click('#fund-jump');
+  ok((await page.inputValue('#fq')) === 'attention' && (await nC()) > 0, 'jumping to fundamentals carries the search over');
+  await page.fill('#q', ''); await page.fill('#fq', ''); await page.dispatchEvent('#fq', 'input');
+  const withSee = fund.concepts.find((c) => c.see_also.length);
+  await page.goto(pageUrl + '#c-' + withSee.id);
+  await page.waitForTimeout(200);
+  ok(await page.locator(`#c-${withSee.id}`).evaluate((d) => d.open), 'a #c- link opens that concept');
+  await page.locator(`#c-${withSee.id} a[data-concept="${withSee.see_also[0]}"]`).click();
+  ok(await page.locator(`#c-${withSee.see_also[0]}`).evaluate((d) => d.open), '"See also" opens the linked concept');
+  await page.goto(pageUrl);
+}
+
 // Keyboard
 await page.goto(pageUrl);
 await page.keyboard.press('/');
