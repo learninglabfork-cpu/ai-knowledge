@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T12:05:41.598Z",
+  "generated_at": "2026-12-21T13:11:03.059Z",
   "window_days": 7,
-  "since": "2026-12-11",
+  "since": "2026-12-14",
   "method": "Stories with 40+ points on Hacker News and new GitHub repositories (created in the last 14 days, 200+ stars) with AI topics, each matched to one topic by keywords in its title or description. Topics are ranked by the sum of log2(points) of their stories and 0.6 x log2(stars) of their repositories. Collected automatically and not reviewed.",
   "sources": [
     {
@@ -9,7 +9,7 @@
       "label": "Hacker News",
       "url": "https://news.ycombinator.com/",
       "ok": true,
-      "items": 75,
+      "items": 91,
       "error": null
     },
     {
@@ -17,65 +17,19 @@
       "label": "GitHub",
       "url": "https://github.com/",
       "ok": true,
-      "items": 49,
+      "items": 75,
       "error": null
     }
   ],
   "topics": [
     {
-      "id": "agents",
-      "label": "Agents & automation",
-      "q": "agent",
-      "score": 88.3,
-      "mentions": 14,
-      "hn": 3,
-      "gh": 11,
-      "items": [
-        {
-          "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-          "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-          "discussion": "https://news.ycombinator.com/item?id=50869724",
-          "source": "hacker-news",
-          "date": "2026-12-12",
-          "points": 705,
-          "comments": 269
-        },
-        {
-          "title": "Gemini Agent",
-          "url": "https://gemini.google/overview/agent/",
-          "discussion": "https://news.ycombinator.com/item?id=50893169",
-          "source": "hacker-news",
-          "date": "2026-12-14",
-          "points": 635,
-          "comments": 325
-        },
-        {
-          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
-          "url": "https://www.air.security/blog-posts/ai-hulud",
-          "discussion": "https://news.ycombinator.com/item?id=50879674",
-          "source": "hacker-news",
-          "date": "2026-12-13",
-          "points": 108,
-          "comments": 76
-        },
-        {
-          "title": "walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-          "url": "https://github.com/walidboulanouar/freefall",
-          "discussion": null,
-          "source": "github",
-          "date": "2026-12-15",
-          "stars": 28415
-        }
-      ]
-    },
-    {
       "id": "coding-agents",
       "label": "Coding agents",
       "q": "coding agent",
-      "score": 80.2,
-      "mentions": 14,
-      "hn": 2,
-      "gh": 12,
+      "score": 193.9,
+      "mentions": 37,
+      "hn": 3,
+      "gh": 34,
       "items": [
         {
           "title": "ChatGPT: Chat, Work and Codex now share usage limits",
@@ -83,7 +37,7 @@
           "discussion": "https://news.ycombinator.com/item?id=50906936",
           "source": "hacker-news",
           "date": "2026-12-15",
-          "points": 160,
+          "points": 161,
           "comments": 109
         },
         {
@@ -92,8 +46,17 @@
           "discussion": "https://news.ycombinator.com/item?id=50916885",
           "source": "hacker-news",
           "date": "2026-12-16",
-          "points": 115,
+          "points": 116,
           "comments": 66
+        },
+        {
+          "title": "Google releases an open-source tool that reduces coding agent token usage",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+          "discussion": "https://news.ycombinator.com/item?id=50967147",
+          "source": "hacker-news",
+          "date": "2026-12-19",
+          "points": 115,
+          "comments": 31
         },
         {
           "title": "nexu-io/opentv: Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local ",
@@ -101,15 +64,52 @@
           "discussion": null,
           "source": "github",
           "date": "2026-12-14",
-          "stars": 1315
+          "stars": 1927
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "Agents & automation",
+      "q": "agent",
+      "score": 88,
+      "mentions": 14,
+      "hn": 2,
+      "gh": 12,
+      "items": [
+        {
+          "title": "Gemini Agent",
+          "url": "https://gemini.google/overview/agent/",
+          "discussion": "https://news.ycombinator.com/item?id=50893169",
+          "source": "hacker-news",
+          "date": "2026-12-14",
+          "points": 637,
+          "comments": 326
         },
         {
-          "title": "O2eg/prompt-and-agent-engineering: A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project instructions, and code review.",
-          "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+          "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+          "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+          "discussion": "https://news.ycombinator.com/item?id=50984133",
+          "source": "hacker-news",
+          "date": "2026-12-21",
+          "points": 184,
+          "comments": 117
+        },
+        {
+          "title": "walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+          "url": "https://github.com/walidboulanouar/freefall",
           "discussion": null,
           "source": "github",
-          "date": "2026-12-10",
-          "stars": 985
+          "date": "2026-12-15",
+          "stars": 37645
+        },
+        {
+          "title": "Bndrwe/bob: 3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
+          "url": "https://github.com/Bndrwe/bob",
+          "discussion": null,
+          "source": "github",
+          "date": "2026-12-18",
+          "stars": 2652
         }
       ]
     },
@@ -117,45 +117,45 @@
       "id": "models",
       "label": "New model releases",
       "q": "model",
-      "score": 71.4,
-      "mentions": 9,
-      "hn": 7,
-      "gh": 2,
+      "score": 83.9,
+      "mentions": 11,
+      "hn": 8,
+      "gh": 3,
       "items": [
-        {
-          "title": "GPT-6.3 Astra",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "discussion": "https://news.ycombinator.com/item?id=50857431",
-          "source": "hacker-news",
-          "date": "2026-12-11",
-          "points": 1779,
-          "comments": 1009
-        },
         {
           "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
           "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
           "discussion": "https://news.ycombinator.com/item?id=50899404",
           "source": "hacker-news",
           "date": "2026-12-15",
-          "points": 948,
-          "comments": 457
+          "points": 951,
+          "comments": 459
         },
         {
-          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-          "discussion": "https://news.ycombinator.com/item?id=50859326",
+          "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+          "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+          "discussion": "https://news.ycombinator.com/item?id=50972876",
           "source": "hacker-news",
-          "date": "2026-12-11",
-          "points": 531,
-          "comments": 245
+          "date": "2026-12-20",
+          "points": 470,
+          "comments": 232
         },
         {
-          "title": "ThinkOffApp/tensorfold-iphone: TensorFold for iPhone: offline voice and text chat running Qwen4-35B-A3B on an 8 GB iPhone (preview). App: AGPL-3.0. TensorFold engine: Apache 2.0.",
-          "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
+          "title": "Mistral 5 Architecture Notes",
+          "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+          "discussion": "https://news.ycombinator.com/item?id=50952276",
+          "source": "hacker-news",
+          "date": "2026-12-18",
+          "points": 529,
+          "comments": 56
+        },
+        {
+          "title": "web-casa/divemakeup: Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & ",
+          "url": "https://github.com/web-casa/divemakeup",
           "discussion": null,
           "source": "github",
-          "date": "2026-12-08",
-          "stars": 432
+          "date": "2026-12-17",
+          "stars": 1254
         }
       ]
     },
@@ -163,10 +163,10 @@
       "id": "mcp",
       "label": "MCP & tool use",
       "q": "MCP",
-      "score": 45.3,
-      "mentions": 8,
+      "score": 54.1,
+      "mentions": 9,
       "hn": 1,
-      "gh": 7,
+      "gh": 8,
       "items": [
         {
           "title": "Brazil's Nubank will provide an MCP server for AI agents",
@@ -175,67 +175,68 @@
           "source": "hacker-news",
           "date": "2026-12-15",
           "points": 133,
-          "comments": 65
+          "comments": 66
         },
         {
-          "title": "lymvista/DeskDive: Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
+          "title": "lymvista/DeskDive: Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "url": "https://github.com/lymvista/DeskDive",
           "discussion": null,
           "source": "github",
           "date": "2026-12-15",
-          "stars": 2687
+          "stars": 4776
         },
         {
-          "title": "mingzi206-gh/GemBridge: Bridge cloud AI clients (Gemini Web, Claude Web) to your local repos over HTTPS. Native Remote MCP (/mcp + OAuth 2.1), Local MCP Hub, loopback console, and automatic checkpoints in 2 Python deps. Run ",
-          "url": "https://github.com/mingzi206-gh/GemBridge",
+          "title": "Sudhendra/pretrain-index: Markdown-first pre-training knowledge base & lite-graph: 354 specs, 1,450 edges, 24 frontier lab fleets, 1,104 live-verified sources, REST/Scalar API & MCP",
+          "url": "https://github.com/Sudhendra/pretrain-index",
           "discussion": null,
           "source": "github",
-          "date": "2026-12-06",
-          "stars": 733
+          "date": "2026-12-19",
+          "stars": 1461
         },
         {
-          "title": "HyunSeob/droidpod: Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
-          "url": "https://github.com/HyunSeob/droidpod",
+          "title": "rustyardorg/rustyard: Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry.",
+          "url": "https://github.com/rustyardorg/rustyard",
           "discussion": null,
           "source": "github",
-          "date": "2026-12-10",
-          "stars": 553
+          "date": "2026-12-14",
+          "stars": 987
         }
       ]
     },
     {
-      "id": "evals",
-      "label": "Evals & benchmarks",
-      "q": "eval",
-      "score": 17.1,
+      "id": "skills-context",
+      "label": "Context, memory & skills",
+      "q": "context",
+      "score": 18.6,
       "mentions": 3,
-      "hn": 1,
-      "gh": 2,
+      "hn": 2,
+      "gh": 1,
       "items": [
         {
-          "title": "Lies, Damned Lies, and AI Benchmarks",
-          "url": "https://hamel.dev/blog/posts/benchmarks/",
-          "discussion": "https://news.ycombinator.com/item?id=50948647",
+          "title": "LLM Memory Calculator",
+          "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+          "discussion": "https://news.ycombinator.com/item?id=50891904",
           "source": "hacker-news",
-          "date": "2026-12-18",
-          "points": 109,
-          "comments": 39
+          "date": "2026-12-14",
+          "points": 162,
+          "comments": 30
         },
         {
-          "title": "d3xvn/pawn: A 0.94M-parameter chess transformer that plays without search: 74.6% on DeepMind's puzzle benchmark",
-          "url": "https://github.com/d3xvn/pawn",
-          "discussion": null,
-          "source": "github",
-          "date": "2026-12-06",
-          "stars": 387
+          "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+          "url": "https://arxiv.org/abs/2612.19018",
+          "discussion": "https://news.ycombinator.com/item?id=50906326",
+          "source": "hacker-news",
+          "date": "2026-12-15",
+          "points": 58,
+          "comments": 3
         },
         {
-          "title": "MassLab-SII/WorldAAKit: WorldAA's unified evaluation toolkit for world models, spanning visual understanding, video generation, interactive world response, and robotic control.",
-          "url": "https://github.com/MassLab-SII/WorldAAKit",
+          "title": "jie-aslan7279/phoenix-fd: Extracts and recovers deleted or formatted files from drives and memory cards with the Windows recovery utility Phoenix Fd.",
+          "url": "https://github.com/jie-aslan7279/phoenix-fd",
           "discussion": null,
           "source": "github",
-          "date": "2026-12-08",
-          "stars": 303
+          "date": "2026-12-15",
+          "stars": 391
         }
       ]
     },
@@ -243,7 +244,7 @@
       "id": "open-weights",
       "label": "Open-weight & local models",
       "q": "local",
-      "score": 15.6,
+      "score": 15.9,
       "mentions": 3,
       "hn": 1,
       "gh": 2,
@@ -254,16 +255,16 @@
           "discussion": "https://news.ycombinator.com/item?id=50929977",
           "source": "hacker-news",
           "date": "2026-12-17",
-          "points": 42,
+          "points": 43,
           "comments": 18
         },
         {
-          "title": "EschatiaLabs/localdive: The fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and L",
+          "title": "EschatiaLabs/localdive: The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows an",
           "url": "https://github.com/EschatiaLabs/localdive",
           "discussion": null,
           "source": "github",
           "date": "2026-12-15",
-          "stars": 414
+          "stars": 548
         },
         {
           "title": "MANMAY01-bug/local-llm-chat-ui: Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API keys.",
@@ -271,36 +272,35 @@
           "discussion": null,
           "source": "github",
           "date": "2026-12-11",
-          "stars": 225
+          "stars": 226
         }
       ]
     },
     {
-      "id": "skills-context",
-      "label": "Context, memory & skills",
-      "q": "context",
-      "score": 13.4,
+      "id": "evals",
+      "label": "Evals & benchmarks",
+      "q": "eval",
+      "score": 14.6,
       "mentions": 2,
-      "hn": 2,
-      "gh": 0,
+      "hn": 1,
+      "gh": 1,
       "items": [
         {
-          "title": "LLM Memory Calculator",
-          "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
-          "discussion": "https://news.ycombinator.com/item?id=50891904",
+          "title": "Lies, damned lies, and AI benchmarks",
+          "url": "https://hamel.dev/blog/posts/benchmarks/",
+          "discussion": "https://news.ycombinator.com/item?id=50948647",
           "source": "hacker-news",
-          "date": "2026-12-14",
-          "points": 161,
-          "comments": 30
+          "date": "2026-12-18",
+          "points": 550,
+          "comments": 194
         },
         {
-          "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
-          "url": "https://arxiv.org/abs/2612.19018",
-          "discussion": "https://news.ycombinator.com/item?id=50906326",
-          "source": "hacker-news",
-          "date": "2026-12-15",
-          "points": 57,
-          "comments": 3
+          "title": "MassLab-SII/WorldAAKit: WorldAA's unified evaluation toolkit for world models, spanning visual understanding, video generation, interactive world response, and robotic control.",
+          "url": "https://github.com/MassLab-SII/WorldAAKit",
+          "discussion": null,
+          "source": "github",
+          "date": "2026-12-08",
+          "stars": 460
         }
       ]
     }

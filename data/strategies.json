@@ -763,7 +763,7 @@
         "evidence_note": "Group 1a maps 'CRITICAL: You MUST' to plain wording; 1b replaces 'think step by step' and 'plan before acting' with thinking/effort settings; 1c says step-by-step choreography for judgment tasks degrades output.",
         "repo": {
           "full_name": "anthropics/skills",
-          "stars": null,
+          "stars": 210425,
           "last_commit": "2026-12-04"
         },
         "official": true
@@ -778,7 +778,7 @@
         "evidence_note": "Getting Started says to remove prompting for an upfront plan, preambles or status updates, which can make the model stop before the rollout is complete.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -1195,8 +1195,8 @@
         "evidence_note": "Describes GEMINI.md context files loaded with every prompt, an example file, and /memory show.",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -1219,7 +1219,7 @@
         "evidence_note": "'Agents and plans' lists what an agents file should contain (goal, conventions, testing standards, context files, scopes and boundaries) and mentions /init; the Retrospective prompt turns verified failures into updated instructions.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -1295,7 +1295,7 @@
         "evidence_note": "Says the description is the primary triggering mechanism, Claude tends to undertrigger so descriptions should be a little pushy, and SKILL.md should stay under 500 lines with references for detail.",
         "repo": {
           "full_name": "anthropics/skills",
-          "stars": null,
+          "stars": 210425,
           "last_commit": "2026-12-04"
         },
         "official": true
@@ -1310,8 +1310,8 @@
         "evidence_note": "'Design for discovery' says the description is the only info before activation: be specific, define the trigger, avoid overlap; also covers progressive disclosure and degrees of freedom.",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -1325,8 +1325,8 @@
         "evidence_note": "Shows a SKILL.md with name/description frontmatter and a references/ file, and notes Copilot CLI retrieves relevant skills per prompt.",
         "repo": {
           "full_name": "github/awesome-copilot",
-          "stars": null,
-          "last_commit": "2026-12-18"
+          "stars": 42310,
+          "last_commit": "2026-12-20"
         },
         "official": true
       }
@@ -1387,7 +1387,7 @@
         "evidence_note": "Input token management proposes a read_manual tool and narrow accessors; the measured results say tool wrapping matched the breakpoint on cost but lost accuracy on borderline cases.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -1469,7 +1469,7 @@
         "evidence_note": "Input token management says images are tokenized at roughly one token per 28x28 patch, 1280x720 caps an image at ~1,200 tokens, and a 5,000-row ledger pasted inline exceeds 100K tokens versus querying it via Files API and code execution.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -1534,7 +1534,7 @@
         "evidence_note": "'Common Context Failures' describes context poisoning (start fresh threads, quarantine) and context clash (prune or explicitly override older instructions).",
         "repo": {
           "full_name": "microsoft/ai-agents-for-beginners",
-          "stars": null,
+          "stars": 83736,
           "last_commit": "2026-12-18"
         },
         "official": true
@@ -1607,7 +1607,7 @@
         "evidence_note": "Shows the AGENTS.md ExecPlans section and a PLANS.md requiring self-contained, living plans; says a similar PLANS.md let Codex work over seven hours from one prompt.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -1815,7 +1815,7 @@
         "evidence_note": "'Tool Response Truncation' recommends a 10k-token limit (approx. bytes/4), half the budget for the beginning and half for the end, truncating the middle with a marker.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -1934,7 +1934,7 @@
         "evidence_note": "Intro says front-loading definitions becomes impractical beyond ~100 tools and a single tool_search tool cuts context usage by 90%+.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -1949,7 +1949,7 @@
         "evidence_note": "Input token management describes defer_loading with tool search paying off once schemas exceed ~10K tokens; the final results say tool search only added tokens for its few-hundred-token schemas.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -1964,7 +1964,7 @@
         "evidence_note": "'Context Confusion' describes too many tools causing irrelevant calls and recommends RAG over tool descriptions to present a focused set.",
         "repo": {
           "full_name": "microsoft/ai-agents-for-beginners",
-          "stars": null,
+          "stars": 83736,
           "last_commit": "2026-12-18"
         },
         "official": true
@@ -1979,7 +1979,7 @@
         "evidence_note": "Recommends a full stable tool list plus tool_choice.allowed_tools per task to keep caching while limiting available tools.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -2157,7 +2157,7 @@
         "evidence_note": "Lists when to use it (clear criteria, value from iteration) and shows the evaluator/generator prompts with PASS/NEEDS_IMPROVEMENT/FAIL.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2172,8 +2172,8 @@
         "evidence_note": "'Orchestrating via code' describes a while loop running a task agent and an evaluator agent until the evaluator says the output passes.",
         "repo": {
           "full_name": "openai/openai-agents-python",
-          "stars": null,
-          "last_commit": "2026-12-18"
+          "stars": 31452,
+          "last_commit": "2026-12-21"
         },
         "official": true
       },
@@ -2187,7 +2187,7 @@
         "evidence_note": "Notes max_iterations defaults to 3 and that hitting the cap with the same issue each time means the writer cannot act on the feedback.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2332,7 +2332,7 @@
         "evidence_note": "'Before you start optimizing' says to get the agent working on a capable model and build an eval measuring both pass rate and cost per task, running many trials.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2347,7 +2347,7 @@
         "evidence_note": "Recommends 15-100 inputs for a first eval, sourcing from production transcripts first, two user sign-offs (inputs and grading), and reporting side metrics as absolute numbers first.",
         "repo": {
           "full_name": "anthropics/skills",
-          "stars": null,
+          "stars": 210425,
           "last_commit": "2026-12-04"
         },
         "official": true
@@ -2362,7 +2362,7 @@
         "evidence_note": "'Success criteria' says to accept savings only when the agent still uses the right facts and policy, and to gate each optimization on quality with a holdout set.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -2472,8 +2472,8 @@
         "evidence_note": "Covers trace assertions to verify the agent ran tests, cost/latency thresholds, --repeat 3, sandboxing with read-only tools, and says to assert the path when the path matters.",
         "repo": {
           "full_name": "promptfoo/promptfoo",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 28686,
+          "last_commit": "2026-12-20"
         },
         "official": false
       },
@@ -2487,7 +2487,7 @@
         "evidence_note": "Says when the app acts on an environment, the primary grader should read the end state in a disposable workspace, not the transcript.",
         "repo": {
           "full_name": "anthropics/skills",
-          "stars": null,
+          "stars": 210425,
           "last_commit": "2026-12-04"
         },
         "official": true
@@ -2580,7 +2580,7 @@
         "evidence_note": "Section 3's principle table: make criteria checkable, make the grader earn satisfied with evidence, describe the goal not the steps, anticipate shortcuts, mandate feedback format, tell the grader what to ignore.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2595,8 +2595,8 @@
         "evidence_note": "'Pass vs. Score Semantics' says without a threshold a result like pass true, score 0 passes; 'Common misconfiguration' shows partial credit passing and the threshold fix.",
         "repo": {
           "full_name": "promptfoo/promptfoo",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 28686,
+          "last_commit": "2026-12-20"
         },
         "official": false
       },
@@ -2610,8 +2610,8 @@
         "evidence_note": "LLM-as-judge example uses a bcrypt/MD5 rubric with threshold 0.8.",
         "repo": {
           "full_name": "promptfoo/promptfoo",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 28686,
+          "last_commit": "2026-12-20"
         },
         "official": false
       }
@@ -2821,7 +2821,7 @@
         "evidence_note": "Example 1 records a ~187K-token book: 4.89s without caching vs 1.48s on a cache hit (3.3x speedup); it describes automatic vs explicit breakpoints.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2836,7 +2836,7 @@
         "evidence_note": "Shows explicit CachedContent on Gemini 3 and notes that Gemini 4 models use automatic implicit caching on repeated prefixes of 4,096+ tokens; caches are model-specific.",
         "repo": {
           "full_name": "google-gemini/cookbook",
-          "stars": null,
+          "stars": 18296,
           "last_commit": "2026-12-18"
         },
         "official": true
@@ -2851,7 +2851,7 @@
         "evidence_note": "Optimization round 3 says to put shared instructions, policy, tools and schema first and customer-specific details after the shared prefix so the API can reuse it.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -2866,7 +2866,7 @@
         "evidence_note": "The prompt caching section lists cache breakers (dynamic content above a breakpoint, switching models, changing effort, compacting every turn); 'Putting it all together' reports an explicit system breakpoint roughly halved cost per task on the run shown.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2908,7 +2908,7 @@
         "evidence_note": "Key takeaways say to send a 1-token request while the user types, start warming early, and use exactly the same context for warming and the real request.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -2923,7 +2923,7 @@
         "evidence_note": "Lists pre-warming the cache under input token management and advises pre-warming shared context before fanning out parallel subagents.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -3012,7 +3012,7 @@
         "evidence_note": "Batch API section: requests processed within 24 hours bill at 50% off, caching still applies, batches are single-shot, and the window is an expiry not an SLA.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -3027,7 +3027,7 @@
         "evidence_note": "Round 4 'split the workflow' moves QA, tags and reporting out of the customer path to background, flex or Batch processing.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -3080,7 +3080,7 @@
         "evidence_note": "Output token management section: asking for two lines cut a decision from 46.4 s to 4.9 s and thinking from about 2,100 to 300 tokens.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -3095,7 +3095,7 @@
         "evidence_note": "Output token management explains max_tokens is a backstop the model never sees and that you should specify the exact output shape, ideally with an example.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -3356,7 +3356,7 @@
         "evidence_note": "Reusable prompts must 'require observed test and validation evidence'; the retrospective prompt says plans and unverified reports are not proof of what occurred.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -3930,7 +3930,7 @@
         "evidence_note": "The 'Thinking about your workload' table maps large re-fetchable tool results to clearing, dialogue to compaction and multi-session work to memory, with a section on when not to use each.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -3945,7 +3945,7 @@
         "evidence_note": "Agent-loop efficiency explains clear_tool_uses and compaction, and warns each clear invalidates the cache from that point, so triggers should be set high.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4028,7 +4028,7 @@
         "evidence_note": "'Model selection and effort' sweeps effort before changing model; on its ten-claim eval everything holds 10/10 through Sonnet at medium and slips at Sonnet low, with Haiku at 55%.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4043,7 +4043,7 @@
         "evidence_note": "Describes low/medium/high/xhigh thinking levels and suggests re-running a prompt at low to see how much it benefits from deeper reasoning.",
         "repo": {
           "full_name": "google-gemini/cookbook",
-          "stars": null,
+          "stars": 18296,
           "last_commit": "2026-12-18"
         },
         "official": true
@@ -4058,7 +4058,7 @@
         "evidence_note": "The knob table recommends low reasoning effort for routine work and higher only for high-risk decisions.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -4073,7 +4073,7 @@
         "evidence_note": "Recommends medium reasoning effort as the all-around interactive setting and high/xhigh for the hardest tasks.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -4229,8 +4229,8 @@
         "evidence_note": "Describes hierarchical loading including just-in-time GEMINI.md files in accessed directories, and @file.md imports.",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -4253,8 +4253,8 @@
         "evidence_note": "'Instructions Files' shows .github/instructions/*.instructions.md with an applyTo glob for TypeScript files.",
         "repo": {
           "full_name": "github/awesome-copilot",
-          "stars": null,
-          "last_commit": "2026-12-18"
+          "stars": 42310,
+          "last_commit": "2026-12-20"
         },
         "official": true
       }
@@ -4508,7 +4508,7 @@
         "evidence_note": "Introduction reports that on the authors' runs 84-98% of the team's input tokens were billed at the worker rate; notes the orchestrator cannot see workers' prompts.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4523,7 +4523,7 @@
         "evidence_note": "Agent loop efficiency: parallel subagents cut a task from 9.5 to 5.7 seconds with all five decisions correct.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4538,7 +4538,7 @@
         "evidence_note": "Subagent routing was roughly 90% cheaper than the Opus baseline but denied one routine claim because the condensed rule card dropped an exception.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4553,8 +4553,8 @@
         "evidence_note": "Explains subagents run in an independent context window that saves tokens in the main conversation and can have restricted tools.",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -4606,7 +4606,7 @@
         "evidence_note": "The notebook's recorded runs on 248 queries over 9 codebases show Pass@10 rising from 87.15% (baseline) to 92.34% with contextual embeddings and about 95% with reranking; the intro says failures in top-20 retrieval fell 35% on average.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4649,7 +4649,7 @@
         "evidence_note": "Output token management describes registering a sentinel such as <CANNOT_REVIEW> as a stop sequence so the model does not burn tokens explaining the failure.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4691,7 +4691,7 @@
         "evidence_note": "Key takeaways: raw expense data stays out of the context window, sequential dependencies are orchestrated in code, and only opt in tools safe for repeated execution.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -4735,7 +4735,7 @@
         "evidence_note": "Step 2 lists programmatic checks, pairwise blind comparison, pointwise rubric and human spot-check roughly cheapest-first, says agent graders should read the end state, and recommends randomizing A/B order.",
         "repo": {
           "full_name": "anthropics/skills",
-          "stars": null,
+          "stars": 210425,
           "last_commit": "2026-12-04"
         },
         "official": true
@@ -4750,8 +4750,8 @@
         "evidence_note": "Documents llm-rubric as the general LLM-as-judge assertion returning reason, score and pass.",
         "repo": {
           "full_name": "promptfoo/promptfoo",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 28686,
+          "last_commit": "2026-12-20"
         },
         "official": false
       }
@@ -4794,8 +4794,8 @@
         "evidence_note": "Describes a read-only mode to research, design and plan; the CLI waits for confirmation before drafting the plan, and plans can be edited directly before approval.",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -4857,7 +4857,7 @@
         "evidence_note": "The GOALS.md/PROMPTS.md generation prompt requires read-only preflight, approval before writes, red/green/refactor, observed test evidence, separate approval for commits and pushes, and stopping after the selected phase.",
         "repo": {
           "full_name": "openai/openai-cookbook",
-          "stars": null,
+          "stars": 78611,
           "last_commit": "2026-12-17"
         },
         "official": true
@@ -4902,8 +4902,8 @@
         "evidence_note": "Explains worktrees give each session its own files and branch while sharing history, preventing collisions; shows gemini --worktree <name> (experimental).",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       },
@@ -4962,8 +4962,8 @@
         "evidence_note": "Describes shadow-git snapshots plus conversation and tool call saved before file modifications, /restore, and the settings.json key (disabled by default).",
         "repo": {
           "full_name": "google-gemini/gemini-cli",
-          "stars": null,
-          "last_commit": "2026-12-17"
+          "stars": 110147,
+          "last_commit": "2026-12-18"
         },
         "official": true
       }
@@ -5005,7 +5005,7 @@
         "evidence_note": "Agent loop efficiency: prefetch saved about one call per task and cut p50 latency 13%; bigger pages cut p50 10%; neither changed accuracy significantly.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -5047,8 +5047,8 @@
         "evidence_note": "'Core SDK patterns' table contrasts agents-as-tools and handoffs, and notes a handoff does not automatically return control to the previous agent.",
         "repo": {
           "full_name": "openai/openai-agents-python",
-          "stars": null,
-          "last_commit": "2026-12-18"
+          "stars": 31452,
+          "last_commit": "2026-12-21"
         },
         "official": true
       }
@@ -5089,8 +5089,8 @@
         "evidence_note": "'Execution modes' explains parallel mode may consume tokens and run tools before cancellation, while blocking mode prevents the agent from executing; recommends a fast/cheap model for guardrails.",
         "repo": {
           "full_name": "openai/openai-agents-python",
-          "stars": null,
-          "last_commit": "2026-12-18"
+          "stars": 31452,
+          "last_commit": "2026-12-21"
         },
         "official": true
       }
@@ -5134,7 +5134,7 @@
         "evidence_note": "Names three strategies (guide specific design dimensions, reference inspirations, call out common defaults) and provides the distilled aesthetics prompt; also shows isolated typography-only and theme-locked prompts.",
         "repo": {
           "full_name": "anthropics/claude-cookbooks",
-          "stars": null,
+          "stars": 56591,
           "last_commit": "2026-12-15"
         },
         "official": true
@@ -5188,7 +5188,7 @@
         "accessed": "2026-12-18",
         "repo": {
           "full_name": "poteto/verification-skill-example",
-          "stars": null,
+          "stars": 333,
           "last_commit": "2026-07-30"
         },
         "official": false,
@@ -5241,7 +5241,7 @@
         "accessed": "2026-12-18",
         "repo": {
           "full_name": "poteto/verification-skill-example",
-          "stars": null,
+          "stars": 333,
           "last_commit": "2026-07-30"
         },
         "official": false,
